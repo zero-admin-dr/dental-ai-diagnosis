@@ -1,0 +1,7 @@
+# 公開対象外のローカル作業フォルダ・一時ファイル
+youtube_ep1/
+diagnosis_app/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
