@@ -340,7 +340,18 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 }
 .result-name{font-size:28px; font-weight:900; line-height:1.3; margin:10px 0 4px}
 .result-sub{display:block; font-size:16px; font-weight:700; opacity:.92; margin-top:2px}
-.result-axes-line{font-size:13.5px; opacity:.92; font-weight:700; margin-top:6px}
+.result-axes-line{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:700; margin-top:10px;
+}
+.axis-chip{
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26);
+  border-radius:999px; padding:3px 10px; white-space:nowrap; color:#fff;
+}
+.axis-chip b{font-weight:900; color:#6ee7b7}
+.axis-chip.amber b{color:#fcd34d}
+.axis-x{opacity:.75; font-weight:800}
 .result-catch{
   margin:14px auto 0; max-width:440px;
   font-size:13.5px; font-weight:700; line-height:1.6;
@@ -376,8 +387,9 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 .axis-row:first-of-type{margin-top:4px}
 .axis-labels{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
 .axis-pole{font-size:13px; font-weight:700; color:var(--muted)}
-.axis-pole.dominant{color:var(--ink); font-size:14.5px}
-.axis-pole .pct{color:var(--teal); font-weight:900; font-size:17px; margin-left:4px}
+.axis-pole.dominant{color:var(--ink); font-size:14px}
+.axis-pole .pole-en{font-size:11px; font-weight:600; opacity:.78; margin-left:2px}
+.axis-pole .pct{color:var(--teal); font-weight:900; font-size:16.5px; margin-left:4px}
 .axis-name{font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.08em; text-align:center; margin-bottom:5px}
 .axis-bar{height:12px; border-radius:999px; background:var(--line); position:relative; overflow:hidden; display:flex}
 .axis-bar .seg-left{height:100%; transition:width .55s cubic-bezier(.22,1,.36,1)}
@@ -772,7 +784,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       <div class="result-emblem" id="r-emblem" aria-hidden="true"></div>
       <div class="result-code" id="r-code">DE</div>
       <div class="result-name" id="r-name">アーキテクト<span class="result-sub">（仕組み設計士）</span></div>
-      <div class="result-axes-line" id="r-axes-line">D（院長主導）× E（効率化）</div>
+      <div class="result-axes-line" id="r-axes-line"></div>
       <p class="result-catch" id="r-catch"></p>
     </div>
 
@@ -1022,8 +1034,12 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     DE: {
       name: "アーキテクト",
       sub: "（仕組み設計士）",
-      axesLine: "D（院長主導）× E（効率化）",
-      meaning: "D＝院長主導（Doctor） ／ E＝効率化（Efficiency）",
+      axesLine: "D: Doctor（院長主導）× E: Efficiency（効率化）",
+      codeParts: [
+        { letter: "D", word: "Doctor（院長主導）", amber: false },
+        { letter: "E", word: "Efficiency（効率化）", amber: true }
+      ],
+      meaning: "D＝Doctor（院長主導） ／ E＝Efficiency（効率化）",
       catchphrase: "まず自分の1時間を仕組みで取り戻す、最短ルートの設計者",
       oneliner: "自動化の起点は「院長自身の時間」。まず自分の作業を空けるのが最速ルートのタイプです。",
       overview: "新しいツールを自分で検証し、再現性のあるルールやひな形へ落とし込む力に優れています。感覚ではなく仕組みで医院を回したい意識が強く、「院長自身がボトルネックになっている事務・文書作成」をAIに肩代わりさせることで、一気に診療と経営の余白が生まれます。",
@@ -1049,10 +1065,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "現場スタッフから「また院長が新しいルールを増やした」と温度差が生まれやすい"
       ],
       bestMatch: "TG コミュニケーター",
-      bestAxis: "T:チーム主導 × G:拡大",
+      bestAxis: "T=Team（チーム主導）× G=Growth（拡大）",
       bestDesc: "自分が設計した仕組みを、患者さんや院内へ温かく広げてくれる最高の補完パートナーです。",
       cautionMatch: "TE オーガナイザー",
-      cautionAxis: "T:チーム主導 × E:効率化",
+      cautionAxis: "T=Team（チーム主導）× E=Efficiency（効率化）",
       cautionDesc: "スピード重視の自分と、現場の納得感重視の相手で導入テンポがズレやすい傾向があります。",
       commTip: "いきなり完成版を「明日からこれで」と渡さず、「まず自分の作業が30分減った試作品なんだけど、現場で使いにくい点だけ教えて」と70点の叩き台＋感想依頼で共有すると、スタッフが一気に味方になります。",
       actions: [
@@ -1065,8 +1081,12 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     DG: {
       name: "フロントマン",
       sub: "（専門性拡張）",
-      axesLine: "D（院長主導）× G（拡大）",
-      meaning: "D＝院長主導（Doctor） ／ G＝拡大（Growth）",
+      axesLine: "D: Doctor（院長主導）× G: Growth（拡大）",
+      codeParts: [
+        { letter: "D", word: "Doctor（院長主導）", amber: false },
+        { letter: "G", word: "Growth（拡大）", amber: true }
+      ],
+      meaning: "D＝Doctor（院長主導） ／ G＝Growth（拡大）",
       catchphrase: "院長の知見をAIで増幅し、選ばれる医院を牽引する開拓者",
       oneliner: "自動化の起点は「院長の知見」。専門性をAIで増幅させ、集患やブランディングを牽引するタイプです。",
       overview: "歯科医師としての専門性や医院のビジョンを言語化し、地域での認知拡大やブランディングへつなげる推進力が高いタイプです。AIを単なる時短ツールにとどめず、院長の思考や専門知識を分かりやすく届ける「広報・企画チーム」として活用すると最大の成果が出ます。",
@@ -1092,10 +1112,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "「自分が納得する表現」にこだわりすぎて、AIの下書きを結局ぜんぶ書き直してしまう"
       ],
       bestMatch: "TE オーガナイザー",
-      bestAxis: "T:チーム主導 × E:効率化",
+      bestAxis: "T=Team（チーム主導）× E=Efficiency（効率化）",
       bestDesc: "自分が広げた集患・新企画の受け皿を、現場で安定運用してくれる頼もしい存在です。",
       cautionMatch: "DE アーキテクト",
-      cautionAxis: "D:院長主導 × E:効率化",
+      cautionAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
       cautionDesc: "拡大・挑戦したい自分と、まず守りと効率化を固めたい相手で優先順位が分かれやすいです。",
       commTip: "新企画や発信を院内へ共有するときは「集患や売上のため」だけでなく、「患者さんの不安が減り、スタッフの説明負担も軽くなる」という現場メリットとセットで伝えるとチーム全体が前向きに動きます。",
       actions: [
@@ -1108,8 +1128,12 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     TE: {
       name: "オーガナイザー",
       sub: "（現場最適化）",
-      axesLine: "T（チーム主導）× E（効率化）",
-      meaning: "T＝チーム主導（Team） ／ E＝効率化（Efficiency）",
+      axesLine: "T: Team（チーム主導）× E: Efficiency（効率化）",
+      codeParts: [
+        { letter: "T", word: "Team（チーム主導）", amber: false },
+        { letter: "E", word: "Efficiency（効率化）", amber: true }
+      ],
+      meaning: "T＝Team（チーム主導） ／ E＝Efficiency（効率化）",
       catchphrase: "現場の余力と笑顔を守り、チーム全体で軽く回る医院をつくる調整役",
       oneliner: "自動化の起点は「スタッフの余力」。現場の定型業務をAIで巻き取り、チーム全体を軽くするタイプです。",
       overview: "スタッフ一人ひとりの負担や現場の空気を敏感に察知し、「全員が無理なく続けられる仕組み」を大切にするタイプです。トップダウンでツールを押し付けるのではなく、現場の「これ面倒だな」をAIでそっと取り除くことで、離職防止と業務効率化を同時に実現できます。",
@@ -1135,10 +1159,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "現場に任せきりにすると、AI活用の基準や出力の品質が担当者ごとにバラつきやすい"
       ],
       bestMatch: "DG フロントマン",
-      bestAxis: "D:院長主導 × G:拡大",
+      bestAxis: "D=Doctor（院長主導）× G=Growth（拡大）",
       bestDesc: "外向きに新しい風を吹かせる相手と組むと、攻めと守りのバランスが最強になります。",
       cautionMatch: "DE アーキテクト",
-      cautionAxis: "D:院長主導 × E:効率化",
+      cautionAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
       cautionDesc: "一気に変えたい相手に対して「現場が疲弊しないか」とブレーキを踏みたくなる場面が出やすいです。",
       commTip: "「AIを導入しよう」と大げさに宣言せず、「一番めんどくさい書類・案内文を1つだけ楽にする実験を、まず1人のスタッフと1週間だけ試そう」と小さく始めると現場の抵抗がなくなります。",
       actions: [
@@ -1151,8 +1175,12 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     TG: {
       name: "コミュニケーター",
       sub: "（接点最大化）",
-      axesLine: "T（チーム主導）× G（拡大）",
-      meaning: "T＝チーム主導（Team） ／ G＝拡大（Growth）",
+      axesLine: "T: Team（チーム主導）× G: Growth（拡大）",
+      codeParts: [
+        { letter: "T", word: "Team（チーム主導）", amber: false },
+        { letter: "G", word: "Growth（拡大）", amber: true }
+      ],
+      meaning: "T＝Team（チーム主導） ／ G＝Growth（拡大）",
       catchphrase: "患者さんとの温かな接点をAIで支え、医院のファンを増やす共創リーダー",
       oneliner: "自動化の起点は「患者さんとの接点」。AIを駆使した丁寧なフォローで、医院のファンを増やすタイプです。",
       overview: "患者さんの不安への寄り添いや、スタッフとの信頼関係を医院の最大の資産と捉えるタイプです。AIに「冷たい省力化」ではなく「丁寧なコミュニケーションの下支え」を任せることで、チーム全員がホスピタリティを発揮しながら予防定着・紹介・ファン化を広げられます。",
@@ -1178,10 +1206,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "「AIで作った文章は温かみがないのでは？」と感じて活用にブレーキがかかりやすい"
       ],
       bestMatch: "DE アーキテクト",
-      bestAxis: "D:院長主導 × E:効率化",
+      bestAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
       bestDesc: "自分の温かな企画やアイデアを、再現できる型・自動化フローへ整えてくれるベストパートナーです。",
       cautionMatch: "TG 同士 / DG フロントマン",
-      cautionAxis: "G:拡大志向同士",
+      cautionAxis: "G=Growth（拡大志向）同士",
       cautionDesc: "面白いアイデアが次々湧く反面、裏側の整理役がいないとタスクが溢れやすくなります。",
       commTip: "AIを使う目的を「冷たく省力化するためではなく、患者さんと笑顔で向き合う時間を増やすため」とチームで言語化しておくと、スタッフ全員が前向きにAIを下書きパートナーとして活用できます。",
       actions: [
@@ -1358,9 +1386,15 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     return Math.round(50 + (score / 12) * 50);
   }
 
-  function setPole(el, label, pct, dominant){
+  function setPole(el, label, enLabel, pct, dominant){
     el.textContent = "";
     el.appendChild(document.createTextNode(label));
+    if (enLabel) {
+      var en = document.createElement("span");
+      en.className = "pole-en";
+      en.textContent = "(" + enLabel + ")";
+      el.appendChild(en);
+    }
     if (dominant) {
       var s = document.createElement("span");
       s.className = "pct";
@@ -1509,7 +1543,23 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     subSpan.textContent = type.sub;
     elRName.appendChild(subSpan);
 
-    document.getElementById("r-axes-line").textContent = type.axesLine;
+    var elAxes = document.getElementById("r-axes-line");
+    elAxes.textContent = "";
+    type.codeParts.forEach(function(part, idx){
+      if (idx > 0) {
+        var sep = document.createElement("span");
+        sep.className = "axis-x";
+        sep.textContent = "×";
+        elAxes.appendChild(sep);
+      }
+      var chip = document.createElement("span");
+      chip.className = "axis-chip" + (part.amber ? " amber" : "");
+      var b = document.createElement("b");
+      b.textContent = part.letter;
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode("= " + part.word));
+      elAxes.appendChild(chip);
+    });
     document.getElementById("r-catch").textContent = type.catchphrase;
     document.getElementById("r-oneliner").textContent = type.oneliner;
     document.getElementById("r-overview").textContent = type.overview;
@@ -1543,10 +1593,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 
     var pct1 = dominantPct(s1);
     var pct2 = dominantPct(s2);
-    setPole(document.getElementById("pole-d"), "D：院長主導", pct1, pole1 === "D");
-    setPole(document.getElementById("pole-t"), "T：チーム主導", pct1, pole1 === "T");
-    setPole(document.getElementById("pole-e"), "E：効率化", pct2, pole2 === "E");
-    setPole(document.getElementById("pole-g"), "G：拡大", pct2, pole2 === "G");
+    setPole(document.getElementById("pole-d"), "D：院長主導", "Doctor", pct1, pole1 === "D");
+    setPole(document.getElementById("pole-t"), "T：チーム主導", "Team", pct1, pole1 === "T");
+    setPole(document.getElementById("pole-e"), "E：効率化", "Efficiency", pct2, pole2 === "E");
+    setPole(document.getElementById("pole-g"), "G：拡大", "Growth", pct2, pole2 === "G");
 
     show("result");
 
