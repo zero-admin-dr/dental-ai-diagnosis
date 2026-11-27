@@ -6,24 +6,25 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1a202c" media="(prefers-color-scheme: dark)" />
-<meta name="description" content="無料・1分・12問の4択タップで、あなたの医院がAIで「どこから」自動化すべきかが分かるタイプ診断。現場あるある・強みと弱み・スタッフとの相性・最初の一手まで結果をすべて無料公開中。｜歯科AIラボ" />
+<meta name="description" content="無料・1分・12問の4択タップで、あなたの歯科医院がAIで「どこから」自動化すべきかが分かるタイプ診断。現場あるある・強みと弱み・スタッフとの相性・最初の一手まで結果をすべて無料公開中。｜歯科AIラボ" />
 <link rel="canonical" href="https://zero-admin-dr.github.io/dental-ai-diagnosis/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:site_name" content="歯科AIラボ" />
-<meta property="og:title" content="医院AI自動化タイプ診断｜歯科AIラボ" />
-<meta property="og:description" content="無料・1分・12問｜あなたの医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
+<meta property="og:title" content="歯科医院AI自動化タイプ診断｜歯科AIラボ" />
+<meta property="og:description" content="無料・1分・12問｜あなたの歯科医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
 <meta property="og:url" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/" />
 <meta property="og:image" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/ogp.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="医院AI自動化タイプ診断｜歯科AIラボ（DE / DG / TE / TG）" />
+<meta property="og:image:alt" content="歯科医院AI自動化タイプ診断｜歯科AIラボ（DE / DG / TE / TG）" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="医院AI自動化タイプ診断｜歯科AIラボ" />
-<meta name="twitter:description" content="無料・1分・12問｜あなたの医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
+<meta name="twitter:title" content="歯科医院AI自動化タイプ診断｜歯科AIラボ" />
+<meta name="twitter:description" content="無料・1分・12問｜あなたの歯科医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
 <meta name="twitter:image" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/ogp.png" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E%E6%AD%AF%3C/text%3E%3C/svg%3E" />
-<title>医院AI自動化タイプ診断｜歯科AIラボ</title>
+<link rel="icon" href="logo.jpg" type="image/jpeg" />
+<link rel="apple-touch-icon" href="logo.jpg" />
+<title>歯科医院AI自動化タイプ診断｜歯科AIラボ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -103,15 +104,20 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 
 /* Brand Header */
 .brand{
-  display:flex; align-items:center; gap:10px;
+  display:flex; align-items:center; gap:12px;
   padding:18px 2px 6px;
 }
 .brand-mark{
-  width:38px;height:38px;border-radius:11px;
-  background:var(--btn-primary-bg); color:#fff;
-  display:grid; place-items:center; font-weight:900; font-size:19px; letter-spacing:-.02em;
+  width:46px;height:46px;border-radius:50%;
+  background:#1a202c; color:#fff;
+  display:grid; place-items:center; overflow:hidden;
   flex:none;
-  box-shadow:0 4px 12px rgba(5,150,105,.22);
+  border:1.5px solid rgba(16,185,129,.45);
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.brand-mark img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transform:scale(1.06);
 }
 .brand-name{font-weight:800; font-size:15px; letter-spacing:.04em; line-height:1.2}
 .brand-sub{font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.06em}
@@ -132,7 +138,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   margin-top:14px;
 }
 .hero-badge{
-  display:inline-flex; align-items:center; gap:7px;
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:7px;
   background:var(--accent-soft); color:var(--accent-text);
   font-size:12px; font-weight:800; letter-spacing:.05em;
   padding:5px 12px; border-radius:999px;
@@ -170,7 +176,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 @media (hover: hover){
   .btn-primary:hover{background:var(--btn-primary-hover)}
 }
-.hero-note{font-size:11.5px; color:var(--muted); line-height:1.6; margin:14px 2px 0}
+.hero-note{font-size:11.5px; color:var(--muted); line-height:1.75; margin:16px 2px 0}
 
 .how{
   margin-top:18px; background:var(--surface); border:1px solid var(--line);
@@ -195,7 +201,9 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 .code-legend-title{
   font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.05em; margin-bottom:1px;
 }
-.code-legend-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.code-legend-row{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+.code-legend-axis{font-weight:700; color:var(--ink); white-space:nowrap}
+.code-legend-item{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
 .code-pill{
   display:inline-flex; align-items:center; justify-content:center;
   min-width:20px; padding:1px 6px; border-radius:6px;
@@ -203,15 +211,24 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   font-weight:900; font-size:12px; letter-spacing:.04em;
 }
 .code-pill.amber{background:var(--accent-soft); color:var(--accent-text)}
-.code-legend-sep{color:var(--muted); margin:0 2px}
+.code-legend-sep{color:var(--muted)}
 .types-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .type-chip{
-  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 13px;
+  display:flex; flex-direction:column;
 }
 .type-chip .code{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--teal)}
 .type-chip .tname{font-size:14.5px; font-weight:800; margin-top:2px; line-height:1.35}
 .type-chip .tsub{font-size:11.5px; color:var(--ink2); font-weight:600; margin-top:1px}
-.type-chip .tdesc{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.45}
+.type-chip .tdesc{
+  display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px;
+  font-size:11px; color:var(--muted); margin-top:6px; line-height:1.4;
+}
+.type-chip .tdesc span{white-space:nowrap}
+.type-chip .timg{
+  font-size:12px; font-weight:600; color:var(--ink2); line-height:1.5;
+  margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);
+}
 
 /* Quiz */
 .quiz-head{padding-top:16px}
@@ -348,8 +365,15 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 .result-overview{font-size:14px; color:var(--ink2); line-height:1.8; margin:10px 0 0}
 
 /* 2 Axes */
-.axis-row{margin-top:18px}
-.axis-row:first-of-type{margin-top:16px}
+.axes-block{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line)}
+.axes-block-head{
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px;
+  margin-bottom:10px;
+}
+.axes-block-title{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.06em; margin:0}
+.axes-block-sub{font-size:11px; color:var(--muted); font-weight:600}
+.axis-row{margin-top:16px}
+.axis-row:first-of-type{margin-top:4px}
 .axis-labels{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
 .axis-pole{font-size:13px; font-weight:700; color:var(--muted)}
 .axis-pole.dominant{color:var(--ink); font-size:14.5px}
@@ -371,6 +395,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 }
 .traits-title{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.06em; margin:0 0 12px}
 .traits-grid{display:grid; gap:11px}
+.traits-note{
+  margin:12px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.65;
+  background:var(--surface2); border-radius:10px; padding:10px 12px;
+}
 .trait-item{display:grid; gap:4px}
 .trait-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700}
 .trait-meta .t-val{color:var(--teal-text); font-weight:900; font-size:13.5px}
@@ -423,7 +451,13 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 }
 .compat-label{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--teal-text)}
 .compat-box.caution .compat-label{color:var(--accent-text)}
-.compat-target{font-size:14.5px; font-weight:900; margin:4px 0 4px; color:var(--ink); line-height:1.35}
+.compat-target{font-size:14.5px; font-weight:900; margin:4px 0 2px; color:var(--ink); line-height:1.35}
+.compat-axis{
+  display:inline-block; font-size:11px; font-weight:700; color:var(--teal-text);
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:1px 7px; margin:2px 0 6px;
+}
+.compat-box.caution .compat-axis{color:var(--accent-text)}
 .compat-desc{font-size:12.5px; color:var(--ink2); line-height:1.55; margin:0}
 .comm-tip{
   background:var(--surface2); border-radius:14px; padding:14px 15px;
@@ -442,8 +476,14 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   font-size:11px; font-weight:900; color:#fff; background:var(--btn-primary-bg);
   border-radius:8px; padding:3px 8px; flex:none; margin-top:2px; letter-spacing:.04em;
 }
+.action-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
 .action-title{font-size:14px; font-weight:800; color:var(--ink); line-height:1.45}
-.action-desc{font-size:13px; color:var(--ink2); line-height:1.65; margin-top:3px}
+.action-meta{
+  display:inline-flex; align-items:center;
+  font-size:11px; font-weight:800; color:var(--accent-text);
+  background:var(--accent-soft); border-radius:999px; padding:2px 8px; white-space:nowrap;
+}
+.action-desc{font-size:13px; color:var(--ink2); line-height:1.65; margin-top:4px}
 
 /* SNS Share Card */
 .share-card{
@@ -539,8 +579,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 
 .code-box{
   display:flex; align-items:center; gap:10px; margin-top:12px;
-  background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 13px;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:11px 13px;
+  transition:border-color .2s ease, background .2s ease;
 }
+.code-box.copied{border-color:var(--teal); background:var(--teal-light)}
 .code-box .cb-label{font-size:11.5px; font-weight:700; color:var(--ink2)}
 .code-box .cb-code{font-size:22px; font-weight:900; letter-spacing:.18em; color:var(--teal-text); line-height:1.2}
 .code-box .cb-meaning{font-size:11px; font-weight:600; color:var(--muted); margin-top:2px}
@@ -555,14 +597,27 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 @media (hover: hover){
   .btn-copy:not(.copied):hover{background:var(--teal-light)}
 }
-.cta-micro{font-size:12px; color:var(--muted); line-height:1.65; margin:10px 2px 0}
-.cta-micro b{color:var(--ink)}
+.line-steps{
+  list-style:none; margin:12px 0 0; padding:10px 12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  display:grid; gap:6px; font-size:12.5px; color:var(--ink2); line-height:1.55;
+}
+.line-steps li{display:flex; gap:8px; align-items:flex-start}
+.line-steps .ls-num{
+  width:20px; height:20px; border-radius:50%; background:var(--surface2); color:var(--teal-text);
+  display:grid; place-items:center; font-size:11px; font-weight:900; flex:none; margin-top:1px;
+}
+.line-steps b{color:var(--ink)}
 
 .btn-ghost{
   display:block; width:100%; background:none; border:none; color:var(--muted);
-  font-size:14px; font-weight:700; padding:14px; margin-top:10px; text-decoration:underline; text-underline-offset:3px;
+  font-size:13px; font-weight:600; padding:12px; margin-top:28px;
+  opacity:.82; text-decoration:underline; text-underline-offset:4px;
 }
-.footer-note{text-align:center; font-size:11.5px; color:var(--muted); margin-top:26px; line-height:1.7}
+.footer-note{
+  text-align:center; font-size:12px; color:var(--muted);
+  margin-top:26px; padding-top:20px; border-top:1px solid var(--line); line-height:1.8;
+}
 
 .toast{
   position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom, 0px));
@@ -589,30 +644,33 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   .type-chip .tname{font-size:13.5px}
   .share-btns{grid-template-columns:1fr}
 }
+@media (max-width:340px){
+  .types-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="brand" aria-label="歯科AIラボ">
-    <div class="brand-mark">歯</div>
+    <div class="brand-mark"><img src="logo.jpg" alt="歯科AIラボ ロゴ" width="46" height="46" decoding="async" /></div>
     <div>
       <div class="brand-name">歯科AIラボ</div>
-      <div class="brand-sub">DENTAL AI LAB — ひとりAI部署</div>
+      <div class="brand-sub">DENTAL AI LAB — ZERO-ADMIN DR.</div>
     </div>
   </div>
 
   <!-- ============ LANDING ============ -->
   <section id="view-landing" class="view active">
     <div class="hero">
-      <span class="hero-badge">無料診断 ・ 結果すべて公開</span>
-      <h1>医院AI自動化<br><span class="hl">タイプ診断</span></h1>
-      <p class="hero-lead">あなたの医院は、AIで「どこから」自動化すべきか。</p>
-      <p class="hero-desc">12の質問に答えるだけで、院長のタイプ・現場あるある・相性・最初の一手までその場で全部分かります。</p>
+      <span class="hero-badge">完全無料 ・ 所要約1分</span>
+      <h1>歯科医院AI自動化<br><span class="hl">タイプ診断</span></h1>
+      <p class="hero-lead">あなたの歯科医院は、AIで「どこから」自動化すべきか。</p>
+      <p class="hero-desc">12の質問に答えるだけで、院長のタイプ・現場あるある・相性・最初の一手までその場で公開します。</p>
       <ul class="hero-points">
-        <li><span class="check">✓</span><span>無料・たった1分・結果も100%公開</span></li>
-        <li><span class="check">✓</span><span>質問は12問、直感で選ぶだけ</span></li>
-        <li><span class="check">✓</span><span>個人情報の入力は一切不要です</span></li>
+        <li><span class="check">✓</span><span>完全無料・所要約1分（12問選ぶだけ）</span></li>
+        <li><span class="check">✓</span><span>結果・現場あるある・最初の一手までその場で全公開</span></li>
+        <li><span class="check">✓</span><span>診断に個人情報の入力は不要（登録なしで結果が見られます）</span></li>
       </ul>
       <button class="btn-primary" id="btn-start" type="button">診断をはじめる <span aria-hidden="true">→</span></button>
       <p class="hero-note">※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
@@ -622,8 +680,8 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       <h2>診断の進み方</h2>
       <ol>
         <li><span class="step-num">1</span><span><b>12の質問</b>に、直感で近いものをタップして答えます</span></li>
-        <li><span class="step-num">2</span><span>2つの軸（<b>主導権</b> × <b>目的</b>）から、<b>タイプ・あるある・相性・最初の一手</b>まで全公開</span></li>
-        <li><span class="step-num">3</span><span>明日から使える<b>タイプ専用プロンプト＆実践ロードマップ</b>をLINE・noteで受け取れます</span></li>
+        <li><span class="step-num">2</span><span><b>登録なしで結果全公開</b>：2つの軸（<b>主導権</b> × <b>目的</b>）から、タイプ・現場あるある・相性・最初の一手までその場で見られます</span></li>
+        <li><span class="step-num">3</span><span><b>希望者のみ（任意）</b>：診断後に、明日から使える<b>タイプ専用プロンプト（公式LINE無料配布）</b>や<b>実践ロードマップ（note）</b>も受け取れます</span></li>
       </ol>
     </div>
 
@@ -632,16 +690,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       <div class="code-legend">
         <div class="code-legend-title">診断コード（英字2文字）は2つの軸の頭文字です</div>
         <div class="code-legend-row">
-          <span>1文字目（主導権）：</span>
-          <span><span class="code-pill">D</span> 院長主導 <small>(Doctor)</small></span>
+          <span class="code-legend-axis">1文字目（主導権）：</span>
+          <span class="code-legend-item"><span class="code-pill">D</span><span>院長主導 <small>(Doctor)</small></span></span>
           <span class="code-legend-sep">／</span>
-          <span><span class="code-pill">T</span> チーム主導 <small>(Team)</small></span>
+          <span class="code-legend-item"><span class="code-pill">T</span><span>チーム主導 <small>(Team)</small></span></span>
         </div>
         <div class="code-legend-row">
-          <span>2文字目（目的）：</span>
-          <span><span class="code-pill amber">E</span> 効率化 <small>(Efficiency)</small></span>
+          <span class="code-legend-axis">2文字目（目的）：</span>
+          <span class="code-legend-item"><span class="code-pill amber">E</span><span>効率化 <small>(Efficiency)</small></span></span>
           <span class="code-legend-sep">／</span>
-          <span><span class="code-pill amber">G</span> 拡大 <small>(Growth)</small></span>
+          <span class="code-legend-item"><span class="code-pill amber">G</span><span>拡大 <small>(Growth)</small></span></span>
         </div>
       </div>
       <div class="types-grid">
@@ -649,25 +707,29 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
           <div class="code">TYPE DE</div>
           <div class="tname">アーキテクト</div>
           <div class="tsub">（仕組み設計士）</div>
-          <div class="tdesc">D:院長主導 × E:効率化</div>
+          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>E:効率化</span></div>
+          <div class="timg">まず院長の事務・説明作業を時短したい</div>
         </div>
         <div class="type-chip">
           <div class="code">TYPE DG</div>
           <div class="tname">フロントマン</div>
           <div class="tsub">（専門性拡張）</div>
-          <div class="tdesc">D:院長主導 × G:拡大</div>
+          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>G:拡大</span></div>
+          <div class="timg">院長の専門性を発信・集患へ広げたい</div>
         </div>
         <div class="type-chip">
           <div class="code">TYPE TE</div>
           <div class="tname">オーガナイザー</div>
           <div class="tsub">（現場最適化）</div>
-          <div class="tdesc">T:チーム主導 × E:効率化</div>
+          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>E:効率化</span></div>
+          <div class="timg">現場のマニュアル化・残業削減を進めたい</div>
         </div>
         <div class="type-chip">
           <div class="code">TYPE TG</div>
           <div class="tname">コミュニケーター</div>
           <div class="tsub">（接点最大化）</div>
-          <div class="tdesc">T:チーム主導 × G:拡大</div>
+          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>G:拡大</span></div>
+          <div class="timg">丁寧なフォローで医院のファンを増やしたい</div>
         </div>
       </div>
     </div>
@@ -721,27 +783,34 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       <p class="result-oneliner" id="r-oneliner"></p>
       <p class="result-overview" id="r-overview"></p>
 
-      <div class="axis-row">
-        <div class="axis-name">軸1 ― 主導権（誰が自動化を回すか）</div>
-        <div class="axis-labels">
-          <span class="axis-pole" id="pole-d">D：院長主導</span>
-          <span class="axis-pole" id="pole-t">T：チーム主導</span>
+      <div class="axes-block">
+        <div class="axes-block-head">
+          <p class="axes-block-title">あなたの回答傾向（12問の集計スコア）</p>
+          <span class="axes-block-sub">％は回答の偏り度合い</span>
         </div>
-        <div class="axis-bar dom-left" id="bar1" style="margin-top:7px"><div class="seg-left" id="bar1-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
-      </div>
+        <div class="axis-row">
+          <div class="axis-name">軸1 ― 主導権（誰が自動化を回すか）</div>
+          <div class="axis-labels">
+            <span class="axis-pole" id="pole-d">D：院長主導</span>
+            <span class="axis-pole" id="pole-t">T：チーム主導</span>
+          </div>
+          <div class="axis-bar dom-left" id="bar1" style="margin-top:7px"><div class="seg-left" id="bar1-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
+        </div>
 
-      <div class="axis-row">
-        <div class="axis-name">軸2 ― 目的（何のために自動化するか）</div>
-        <div class="axis-labels">
-          <span class="axis-pole" id="pole-e">E：効率化</span>
-          <span class="axis-pole" id="pole-g">G：拡大</span>
+        <div class="axis-row">
+          <div class="axis-name">軸2 ― 目的（何のために自動化するか）</div>
+          <div class="axis-labels">
+            <span class="axis-pole" id="pole-e">E：効率化</span>
+            <span class="axis-pole" id="pole-g">G：拡大</span>
+          </div>
+          <div class="axis-bar dom-left" id="bar2" style="margin-top:7px"><div class="seg-left" id="bar2-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
         </div>
-        <div class="axis-bar dom-left" id="bar2" style="margin-top:7px"><div class="seg-left" id="bar2-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
       </div>
 
       <div class="traits-block">
-        <p class="traits-title">タイプ別 4つのAI活用ポテンシャル</p>
+        <p class="traits-title">このタイプの傾向バランス（タイプ基準値）</p>
         <div class="traits-grid" id="r-traits"></div>
+        <p class="traits-note" id="r-traits-note"></p>
       </div>
     </div>
 
@@ -771,11 +840,13 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         <div class="compat-box">
           <div class="compat-label">相性抜群のパートナー</div>
           <div class="compat-target" id="r-best-match"></div>
+          <span class="compat-axis" id="r-best-axis"></span>
           <p class="compat-desc" id="r-best-desc"></p>
         </div>
         <div class="compat-box caution">
           <div class="compat-label">すれ違いに注意したい相手</div>
           <div class="compat-target" id="r-caution-match"></div>
+          <span class="compat-axis" id="r-caution-axis"></span>
           <p class="compat-desc" id="r-caution-desc"></p>
         </div>
       </div>
@@ -818,12 +889,12 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
           <li><span class="perk-check">✓</span><span>院内業務の自動化テンプレート＆『ひとりAI部署構築ロードマップ』</span></li>
         </ul>
 
-        <a class="btn-line" id="btn-line" href="https://lin.ee/V6VFXiw" target="_blank" rel="noopener noreferrer">
-          <span class="line-mark">LINE</span>
-          <span>あなたのタイプ専用のAIプロンプト・院内自動化テンプレートをLINEで受け取る</span>
-        </a>
+        <ol class="line-steps">
+          <li><span class="ls-num">1</span><span>下のボタンで診断コード「<b id="gate-code-step1">DE</b>」をコピー（LINEボタン押下でも自動コピー）</span></li>
+          <li><span class="ls-num">2</span><span>公式LINEを開き、トーク画面に「<b id="gate-code-example">DE</b>」の2文字だけ送信すると自動で届きます</span></li>
+        </ol>
 
-        <div class="code-box">
+        <div class="code-box" id="code-box">
           <div>
             <div class="cb-label">LINE送信用 診断コード（2文字）</div>
             <div class="cb-code" id="cb-code">DE</div>
@@ -831,7 +902,11 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
           </div>
           <button class="btn-copy" id="btn-copy" type="button">コードをコピー</button>
         </div>
-        <p class="cta-micro">上のLINEボタンを押すと診断コード（<b id="gate-code-example">DE</b>）が自動コピーされます。LINEのトーク画面にそのまま2文字送信すると、タイプ専用テンプレートが自動で届きます。</p>
+
+        <a class="btn-line" id="btn-line" href="https://lin.ee/V6VFXiw" target="_blank" rel="noopener noreferrer">
+          <span class="line-mark">LINE</span>
+          <span>あなたのタイプ専用のAIプロンプト・院内自動化テンプレートをLINEで受け取る</span>
+        </a>
       </div>
 
       <!-- 導線2：note実践パッケージ -->
@@ -848,7 +923,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     <button class="btn-ghost" id="btn-restart" type="button">もう一度診断する</button>
   </section>
 
-  <p class="footer-note">医院AI自動化タイプ診断｜歯科AIラボ<br>※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
+  <p class="footer-note">歯科医院AI自動化タイプ診断｜歯科AIラボ<br>※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -958,6 +1033,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         { label: "発信・展開力", val: 58, amber: true },
         { label: "現場巻き込み力", val: 54, amber: true }
       ],
+      traitsNote: "※ 数値が低めの項目も弱点ではなく設計方針の違いです。DEタイプはまず「仕組み設計」と「時短」に振り切るのが最短ルートで、現場巻き込みや発信は自分の余白ができてから補えば十分です。",
       aruaru: [
         "「自分でやった方が早い」と診療後に残って資料やマニュアルを書き上げ、気づけば毎回ラストまで院内にいる",
         "新しいAIやツールを試すのは好きだが、完成度を高めすぎてスタッフへ共有するタイミングを逃しがち",
@@ -973,14 +1049,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "現場スタッフから「また院長が新しいルールを増やした」と温度差が生まれやすい"
       ],
       bestMatch: "TG コミュニケーター",
+      bestAxis: "T:チーム主導 × G:拡大",
       bestDesc: "自分が設計した仕組みを、患者さんや院内へ温かく広げてくれる最高の補完パートナーです。",
       cautionMatch: "TE オーガナイザー",
+      cautionAxis: "T:チーム主導 × E:効率化",
       cautionDesc: "スピード重視の自分と、現場の納得感重視の相手で導入テンポがズレやすい傾向があります。",
       commTip: "いきなり完成版を「明日からこれで」と渡さず、「まず自分の作業が30分減った試作品なんだけど、現場で使いにくい点だけ教えて」と70点の叩き台＋感想依頼で共有すると、スタッフが一気に味方になります。",
       actions: [
-        { title: "院長の定型文書をひな形化する", desc: "診療後に書いている院内連絡・一般的な案内文・会議メモ要約など、毎回発生する文章作成からAIに任せて週2〜3時間の余白を作ります。" },
-        { title: "頻出する一般的な治療説明をシート化する", desc: "口頭で何度も繰り返している一般的な治療の流れやセルフケア案内をAIで整理し、説明の質を揃えながら時間を短縮します。" },
-        { title: "1日15分の「ひとりAI部署」検証枠を固定する", desc: "まずはスタッフを巻き込まず、自分の負担が一番減る1業務だけを完璧に自動化してから院内展開するのが最短ルートです。" }
+        { title: "院長の定型文書をひな形化する", meta: "今夜の診療後に5分・難易度★☆☆", desc: "診療後に書いている院内連絡・一般的な案内文・会議メモ要約など、毎回発生する文章作成からAIに任せて週2〜3時間の余白を作ります。" },
+        { title: "頻出する一般的な治療説明をシート化する", meta: "まずは10分で試作・難易度★☆☆", desc: "口頭で何度も繰り返している一般的な治療の流れやセルフケア案内をAIで整理し、説明の質を揃えながら時間を短縮します。" },
+        { title: "1日15分の「ひとりAI部署」検証枠を固定する", meta: "毎日15分・定着ステップ", desc: "まずはスタッフを巻き込まず、自分の負担が一番減る1業務だけを完璧に自動化してから院内展開するのが最短ルートです。" }
       ],
       linePerk: "DE（アーキテクト）専用・院長の時短に直結するAIプロンプト集"
     },
@@ -998,6 +1076,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         { label: "時短インパクト", val: 64, amber: false },
         { label: "現場巻き込み力", val: 56, amber: true }
       ],
+      traitsNote: "※ 数値の差は優先順位の違いです。DGタイプはまず「発信・展開力」と「仕組み設計」で医院の強みを広げ、現場の運用定着はテンプレート化とスタッフ連携で後から整える設計が最適です。",
       aruaru: [
         "「この治療の価値をもっと知ってほしい！」と想いは強いのに、記事やSNSにまとめる時間がなく下書きだけ溜まる",
         "勉強会や学会で得た知見を医院の強みに変えたいのに、診療に追われて発信が3日坊主になりがち",
@@ -1013,14 +1092,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "「自分が納得する表現」にこだわりすぎて、AIの下書きを結局ぜんぶ書き直してしまう"
       ],
       bestMatch: "TE オーガナイザー",
+      bestAxis: "T:チーム主導 × E:効率化",
       bestDesc: "自分が広げた集患・新企画の受け皿を、現場で安定運用してくれる頼もしい存在です。",
       cautionMatch: "DE アーキテクト",
+      cautionAxis: "D:院長主導 × E:効率化",
       cautionDesc: "拡大・挑戦したい自分と、まず守りと効率化を固めたい相手で優先順位が分かれやすいです。",
       commTip: "新企画や発信を院内へ共有するときは「集患や売上のため」だけでなく、「患者さんの不安が減り、スタッフの説明負担も軽くなる」という現場メリットとセットで伝えるとチーム全体が前向きに動きます。",
       actions: [
-        { title: "院長の専門メモからコラム・SNS下書きを自動生成する", desc: "頭の中にある専門知識を3分メモしてAIに構成させ、記事や投稿の作成時間を1/5へ短縮します。" },
-        { title: "一般的な治療比較・予防説明シートをAIと共同作成する", desc: "患者さんが迷いやすい治療法の一般的な特徴・流れ・ケア方法を分かりやすく整理し、納得感を高めます。" },
-        { title: "「よくある質問→発信」の15分ルーティンを固定する", desc: "毎週ゼロから企画を考えず、診療で多い一般的な疑問を1つ選び、AIでWeb記事＋院内掲示へ展開する型を作ります。" }
+        { title: "院長の専門メモからコラム・SNS下書きを自動生成する", meta: "隙間時間に5分・難易度★☆☆", desc: "頭の中にある専門知識を3分メモしてAIに構成させ、記事や投稿の作成時間を1/5へ短縮します。" },
+        { title: "一般的な治療比較・予防説明シートをAIと共同作成する", meta: "まずは10分で下書き・難易度★☆☆", desc: "患者さんが迷いやすい治療法の一般的な特徴・流れ・ケア方法を分かりやすく整理し、納得感を高めます。" },
+        { title: "「よくある質問→発信」の15分ルーティンを固定する", meta: "週1回15分・定着ステップ", desc: "毎週ゼロから企画を考えず、診療で多い一般的な疑問を1つ選び、AIでWeb記事＋院内掲示へ展開する型を作ります。" }
       ],
       linePerk: "DG（フロントマン）専用・専門性を届ける発信＆説明資料プロンプト集"
     },
@@ -1038,6 +1119,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         { label: "仕組み設計力", val: 68, amber: false },
         { label: "発信・展開力", val: 52, amber: true }
       ],
+      traitsNote: "※ 発信スコアが控えめなのは、まず足元の「現場の余力」を最優先するTEタイプならではの強みです。院内業務が軽くなってから発信へ広げると無理なく継続できます。",
       aruaru: [
         "スタッフの残業やバタつきが気になり、便利なツールを導入したくても「今は忙しそうだから…」と提案を先延ばしにしがち",
         "新人教育や引き継ぎのたびに「口頭で教える負担が大きいな」と感じつつ、マニュアル更新が後回しになっている",
@@ -1053,14 +1135,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "現場に任せきりにすると、AI活用の基準や出力の品質が担当者ごとにバラつきやすい"
       ],
       bestMatch: "DG フロントマン",
+      bestAxis: "D:院長主導 × G:拡大",
       bestDesc: "外向きに新しい風を吹かせる相手と組むと、攻めと守りのバランスが最強になります。",
       cautionMatch: "DE アーキテクト",
+      cautionAxis: "D:院長主導 × E:効率化",
       cautionDesc: "一気に変えたい相手に対して「現場が疲弊しないか」とブレーキを踏みたくなる場面が出やすいです。",
       commTip: "「AIを導入しよう」と大げさに宣言せず、「一番めんどくさい書類・案内文を1つだけ楽にする実験を、まず1人のスタッフと1週間だけ試そう」と小さく始めると現場の抵抗がなくなります。",
       actions: [
-        { title: "新人教育・業務チェックリストをAIで読みやすく整形する", desc: "スタッフが箇条書きで出した手順メモをAIに構造化させ、口頭指導とマニュアル更新の負担を大幅に減らします。" },
-        { title: "受付・問い合わせの一般的な定型回答をひな形化する", desc: "予約変更や初診の持ち物案内など、毎日繰り返す定型やり取りのテンプレートをチームで共有します。" },
-        { title: "朝礼・ミーティングメモをAIで3行要約する", desc: "話し合った内容を「決定事項・担当・期限」の3点に自動整理し、申し送り漏れと残業を防ぎます。" }
+        { title: "新人教育・業務チェックリストをAIで読みやすく整形する", meta: "まずは10分で1枚・難易度★☆☆", desc: "スタッフが箇条書きで出した手順メモをAIに構造化させ、口頭指導とマニュアル更新の負担を大幅に減らします。" },
+        { title: "受付・問い合わせの一般的な定型回答をひな形化する", meta: "空き時間に10分・難易度★☆☆", desc: "予約変更や初診の持ち物案内など、毎日繰り返す定型やり取りのテンプレートをチームで共有します。" },
+        { title: "朝礼・ミーティングメモをAIで3行要約する", meta: "毎回5分・定着ステップ", desc: "話し合った内容を「決定事項・担当・期限」の3点に自動整理し、申し送り漏れと残業を防ぎます。" }
       ],
       linePerk: "TE（オーガナイザー）専用・マニュアル化＆現場時短プロンプト集"
     },
@@ -1078,6 +1162,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         { label: "仕組み設計力", val: 62, amber: false },
         { label: "時短インパクト", val: 58, amber: false }
       ],
+      traitsNote: "※ 仕組み設計の数値が中立なのは、人との温かな接点を最重視するTGタイプの特徴です。細かな型づくりはAIテンプレートを借りて補うことで、強みのファン化力が最大化します。",
       aruaru: [
         "患者さんへ丁寧なフォローや院内ニュース・SNSを届けたいのに、文面作成に時間がかかって更新が止まりがち",
         "スタッフと「こんな企画やったら患者さん喜ぶよね！」と盛り上がるが、準備の段取りで力尽きてしまう",
@@ -1093,14 +1178,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
         "「AIで作った文章は温かみがないのでは？」と感じて活用にブレーキがかかりやすい"
       ],
       bestMatch: "DE アーキテクト",
+      bestAxis: "D:院長主導 × E:効率化",
       bestDesc: "自分の温かな企画やアイデアを、再現できる型・自動化フローへ整えてくれるベストパートナーです。",
       cautionMatch: "TG 同士 / DG フロントマン",
+      cautionAxis: "G:拡大志向同士",
       cautionDesc: "面白いアイデアが次々湧く反面、裏側の整理役がいないとタスクが溢れやすくなります。",
       commTip: "AIを使う目的を「冷たく省力化するためではなく、患者さんと笑顔で向き合う時間を増やすため」とチームで言語化しておくと、スタッフ全員が前向きにAIを下書きパートナーとして活用できます。",
       actions: [
-        { title: "口コミ返信・季節の案内・予防リコール文面をひな形化する", desc: "医院らしい丁寧なトーンをAIに指定して下書きを30秒で作り、最後に人の手で温かみを添える運用にします。" },
-        { title: "現場で出た「患者さんの素朴な疑問」をSNS・院内ニュース化する", desc: "スタッフが普段よく受ける一般的な質問をメモし、AIで親しみやすい解説コンテンツへ変換します。" },
-        { title: "接点施策を「月1テーマ」に絞って回す", desc: "あれもこれも抱え込まず「今月はメンテナンス案内だけ」と1テーマに集中し、チームで小さな成功体験を積みます。" }
+        { title: "口コミ返信・季節の案内・予防リコール文面をひな形化する", meta: "まずは5分で1通・難易度★☆☆", desc: "医院らしい丁寧なトーンをAIに指定して下書きを30秒で作り、最後に人の手で温かみを添える運用にします。" },
+        { title: "現場で出た「患者さんの素朴な疑問」をSNS・院内ニュース化する", meta: "昼休み10分で作成・難易度★☆☆", desc: "スタッフが普段よく受ける一般的な質問をメモし、AIで親しみやすい解説コンテンツへ変換します。" },
+        { title: "接点施策を「月1テーマ」に絞って回す", meta: "月1回15分・定着ステップ", desc: "あれもこれも抱え込まず「今月はメンテナンス案内だけ」と1テーマに集中し、チームで小さな成功体験を積みます。" }
       ],
       linePerk: "TG（コミュニケーター）専用・丁寧なフォロー＆ファン化プロンプト集"
     }
@@ -1138,6 +1225,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   var elAnalyzingSub = document.getElementById("analyzing-sub");
   var elAnalyzingBar = document.getElementById("analyzing-bar-fill");
   var elBtnCopy = document.getElementById("btn-copy");
+  var elCodeBox = document.getElementById("code-box");
   var elBtnShareCopy = document.getElementById("btn-share-copy");
   var letters = ["A","B","C","D"];
   var analyzeTimers = [];
@@ -1369,13 +1457,22 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       badge.textContent = "STEP " + (i + 1);
 
       var body = document.createElement("div");
+      var head = document.createElement("div");
+      head.className = "action-head";
       var title = document.createElement("div");
       title.className = "action-title";
       title.textContent = act.title;
+      head.appendChild(title);
+      if (act.meta) {
+        var meta = document.createElement("span");
+        meta.className = "action-meta";
+        meta.textContent = act.meta;
+        head.appendChild(meta);
+      }
       var desc = document.createElement("div");
       desc.className = "action-desc";
       desc.textContent = act.desc;
-      body.appendChild(title);
+      body.appendChild(head);
       body.appendChild(desc);
 
       li.appendChild(badge);
@@ -1385,11 +1482,11 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   }
 
   function buildShareText(code, type){
-    return "【医院AI自動化タイプ診断】\n"
+    return "【歯科医院AI自動化タイプ診断】\n"
       + "私のタイプは「" + type.name + " " + type.sub + "（" + code + "）」でした！\n"
       + type.axesLine + "\n\n"
-      + "無料・1分・12問で医院に合うAI自動化の最初の一手が分かります。\n"
-      + "#歯科AIラボ #医院AI自動化タイプ診断";
+      + "無料・1分・12問で歯科医院に合うAI自動化の最初の一手が分かります。\n"
+      + "#歯科AIラボ #歯科医院AI自動化タイプ診断";
   }
 
   function showResult(){
@@ -1416,16 +1513,20 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     document.getElementById("r-catch").textContent = type.catchphrase;
     document.getElementById("r-oneliner").textContent = type.oneliner;
     document.getElementById("r-overview").textContent = type.overview;
+    document.getElementById("r-traits-note").textContent = type.traitsNote;
 
     document.getElementById("r-best-match").textContent = type.bestMatch;
+    document.getElementById("r-best-axis").textContent = type.bestAxis;
     document.getElementById("r-best-desc").textContent = type.bestDesc;
     document.getElementById("r-caution-match").textContent = type.cautionMatch;
+    document.getElementById("r-caution-axis").textContent = type.cautionAxis;
     document.getElementById("r-caution-desc").textContent = type.cautionDesc;
     document.getElementById("r-comm-tip").textContent = type.commTip;
 
     document.getElementById("cta-line-perk").textContent = type.linePerk;
     document.getElementById("cb-code").textContent = code;
     document.getElementById("cb-meaning").textContent = type.meaning;
+    document.getElementById("gate-code-step1").textContent = code;
     document.getElementById("gate-code-example").textContent = code;
 
     renderAruaru(type.aruaru);
@@ -1511,14 +1612,16 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     }
   }
 
-  function markCopyButtonDone(){
-    elBtnCopy.textContent = "コピー完了 ✓";
+  function markCopyButtonDone(code){
+    elBtnCopy.textContent = "「" + code + "」をコピーしました ✓";
     elBtnCopy.classList.add("copied");
+    elCodeBox.classList.add("copied");
     if (copyBtnTimer) clearTimeout(copyBtnTimer);
     copyBtnTimer = setTimeout(function(){
       elBtnCopy.textContent = "コードをコピー";
       elBtnCopy.classList.remove("copied");
-    }, 2200);
+      elCodeBox.classList.remove("copied");
+    }, 2600);
   }
 
   function copyCode(fromLineBtn){
@@ -1526,11 +1629,11 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     copyToClipboard(
       code,
       function(){
-        markCopyButtonDone();
+        markCopyButtonDone(code);
         showToast(
           fromLineBtn
-            ? "コード「" + code + "」をコピーしました。LINEで送信してください"
-            : "診断コード「" + code + "」をコピーしました"
+            ? "「" + code + "」をコピーしました！LINEで送信してください"
+            : "「" + code + "」をコピーしました！"
         );
       },
       function(){

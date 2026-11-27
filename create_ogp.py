@@ -8,7 +8,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, HEIGHT = 1200, 630
-OUTPUT_PATH = Path(__file__).resolve().parent / "ogp.png"
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_PATH = BASE_DIR / "ogp.png"
+LOGO_CANDIDATES = [BASE_DIR / "logo.jpg", BASE_DIR / "logo.png", BASE_DIR / "logo.jpeg"]
 
 # ブランドカラー（ダークチャコール × エメラルド × アンバー / ブルー系不使用）
 BG = (26, 32, 44, 255)            # #1a202c
@@ -115,6 +117,27 @@ def draw_text_centered(d: ImageDraw.ImageDraw, box: tuple[int, int, int, int], t
     d.text((x, y), text, font=font, fill=fill)
 
 
+def load_circular_logo(size: int) -> Image.Image | None:
+    for path in LOGO_CANDIDATES:
+        if not path.exists():
+            continue
+        src = Image.open(path).convert("RGBA")
+        # 四隅の白背景を避けるため、中心94%を正方形クロップ
+        w, h = src.size
+        side = int(min(w, h) * 0.94)
+        left = (w - side) // 2
+        top = (h - side) // 2
+        cropped = src.crop((left, top, left + side, top + side))
+        # アンチエイリアス付き円形マスク（4倍スーパーサンプリング）
+        ss = size * 4
+        resized = cropped.resize((ss, ss), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (ss, ss), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, ss - 1, ss - 1), fill=255)
+        resized.putalpha(mask)
+        return resized.resize((size, size), Image.Resampling.LANCZOS)
+    return None
+
+
 def main() -> None:
     img = Image.new("RGBA", (WIDTH, HEIGHT), BG)
 
@@ -130,8 +153,8 @@ def main() -> None:
     # フォント
     f_pill = load_font(19, bold=True)
     f_tag = load_font(14, bold=True)
-    f_title = load_font(68, bold=True)
-    f_sub = load_font(22, bold=True)
+    f_title = load_font(62, bold=True)
+    f_sub = load_font(21, bold=True)
     f_code_lbl = load_font(14, bold=True)
     f_code_val = load_font(28, bold=True)
     f_m_head = load_font(14, bold=True)
@@ -154,21 +177,21 @@ def main() -> None:
     draw_text_centered(d, (842, 52, 1140, 86), "DENTAL AI LAB // 2-AXIS BLUEPRINT", f_tag, EMERALD)
 
     # === メイン左カラム ===
-    # タイトル（2行：「医院AI自動化」＋「タイプ診断」）
-    y_t1 = 136
+    # タイトル（2行：「歯科医院AI自動化」＋「タイプ診断」）
+    y_t1 = 140
     x = 60
-    part1 = "医院"
+    part1 = "歯科医院"
     part2 = "AI自動化"
     d.text((x, y_t1), part1, font=f_title, fill=INK)
     x += d.textbbox((0, 0), part1, font=f_title)[2]
     d.text((x, y_t1), part2, font=f_title, fill=EMERALD)
-    d.text((60, y_t1 + 86), "タイプ診断", font=f_title, fill=INK)
+    d.text((60, y_t1 + 82), "タイプ診断", font=f_title, fill=INK)
 
     # サブコピー（1行）
     y_sub = 330
     sx = 60
     s1 = "無料・1分・12問"
-    s2 = "｜あなたの医院はどこから自動化すべきか？"
+    s2 = "｜あなたの歯科医院はどこから自動化すべきか？"
     d.text((sx, y_sub), s1, font=f_sub, fill=AMBER)
     sx += d.textbbox((0, 0), s1, font=f_sub)[2]
     d.text((sx, y_sub), s2, font=f_sub, fill=INK2)
@@ -215,10 +238,15 @@ def main() -> None:
 
     # === 下部バー ===
     # 左：ブランドバッジ
-    bx0, by0, bx1, by1 = 60, 514, 654, 582
+    bx0, by0, bx1, by1 = 60, 514, 662, 582
     d.rounded_rectangle((bx0, by0, bx1, by1), radius=14, fill=(45, 55, 72, 235), outline=(16, 185, 129, 150), width=2)
-    d.rounded_rectangle((bx0 + 14, by0 + 12, bx0 + 58, by0 + 56), radius=10, fill=EMERALD_DARK)
-    draw_text_centered(d, (bx0 + 14, by0 + 12, bx0 + 58, by0 + 56), "歯", f_mark, INK)
+    logo_img = load_circular_logo(48)
+    if logo_img is not None:
+        layer.alpha_composite(logo_img, (bx0 + 12, by0 + 10))
+        d.ellipse((bx0 + 12, by0 + 10, bx0 + 60, by0 + 58), outline=(16, 185, 129, 180), width=2)
+    else:
+        d.rounded_rectangle((bx0 + 14, by0 + 12, bx0 + 58, by0 + 56), radius=10, fill=EMERALD_DARK)
+        draw_text_centered(d, (bx0 + 14, by0 + 12, bx0 + 58, by0 + 56), "歯", f_mark, INK)
 
     tx = bx0 + 74
     ty = by0 + 23
