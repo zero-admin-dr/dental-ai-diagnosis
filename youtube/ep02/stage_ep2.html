@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>歯科AIラボ Ep2 Stage</title>
+<style>
+  :root {
+    --bg: #11161f;
+    --bg-panel: #1a2230;
+    --bg-card: #212b3c;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --emerald: #10b981;
+    --emerald-dim: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.15);
+    --red: #ef4444;
+    --red-dim: rgba(239, 68, 68, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: radial-gradient(circle at 80% 15%, rgba(16,185,129,0.10), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(245,158,11,0.08), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    font-family: "BIZ UDPGothic", "Meiryo", "Yu Gothic UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Header */
+  .topbar {
+    height: 76px;
+    padding: 0 48px;
+    background: rgba(15, 23, 36, 0.92);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 14px var(--emerald);
+  }
+
+  .brand-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .brand-sub {
+    font-size: 16px;
+    color: var(--emerald);
+    background: var(--emerald-dim);
+    border: 1px solid rgba(16,185,129,0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .chapters {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chap-pill {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+    font-weight: 700;
+  }
+
+  .chap-pill.active {
+    color: #052e16;
+    background: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  .chap-pill.done {
+    color: var(--emerald);
+    border-color: rgba(16,185,129,0.35);
+    background: var(--emerald-dim);
+  }
+
+  .timer {
+    font-family: "Consolas", monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--amber);
+    min-width: 150px;
+    text-align: right;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    height: 5px;
+    background: #1e293b;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--emerald), var(--amber));
+    transition: width 0.15s linear;
+  }
+
+  /* Stage viewport (reserving bottom 124px for SRT subtitles) */
+  .stage {
+    flex: 1;
+    position: relative;
+    padding: 36px 56px 128px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 36px 56px 128px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .scene.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Common typography & cards */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    width: fit-content;
+    margin-bottom: 18px;
+  }
+  .badge-emerald { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16,185,129,0.45); }
+  .badge-amber   { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.45); }
+  .badge-red     { background: var(--red-dim); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+
+  .sec-title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+
+  .hl-emerald { color: var(--emerald); }
+  .hl-amber   { color: var(--amber); }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 32px;
+  }
+
+  .panel-emerald {
+    border: 2px solid var(--emerald);
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.14);
+  }
+
+  .panel-amber {
+    border: 2px solid var(--amber);
+    box-shadow: 0 0 36px rgba(245, 158, 11, 0.14);
+  }
+
+  /* ==================== SCENE 0: HOOK ==================== */
+  .hook-wrap {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hook-hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.32;
+    margin-bottom: 28px;
+  }
+
+  .hook-pills {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .hook-pill {
+    font-size: 26px;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 12px;
+  }
+  .hook-pill.em { background: var(--emerald); color: #052e16; }
+  .hook-pill.am { background: var(--amber); color: #271500; }
+
+  .hook-sub {
+    font-size: 24px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .hook-diagram {
+    background: var(--bg-panel);
+    border: 2px solid rgba(16,185,129,0.5);
+    border-radius: 22px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .diag-node {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .diag-node.em { border-color: var(--emerald); background: rgba(16,185,129,0.10); }
+  .diag-node.am { border-color: var(--amber); background: rgba(245,158,11,0.10); }
+  .diag-label { font-size: 15px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+  .diag-val   { font-size: 24px; font-weight: 700; }
+  .diag-arrow { text-align: center; font-size: 26px; font-weight: 700; color: var(--emerald); }
+
+  /* ==================== SCENE 1: BEFORE / AFTER ==================== */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    height: 670px;
+  }
+
+  .ba-col {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s ease;
+    opacity: 0.48;
+  }
+
+  .ba-col.focus-before {
+    opacity: 1;
+    border-color: var(--amber);
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.16);
+  }
+
+  .ba-col.focus-after {
+    opacity: 1;
+    border-color: var(--emerald);
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.22);
+  }
+
+  .ba-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ba-title { font-size: 26px; font-weight: 700; }
+  .ba-time {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 10px;
+  }
+  .ba-time.slow { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
+  .ba-time.fast { background: var(--emerald-dim); color: var(--emerald); border: 1px solid var(--emerald); }
+
+  .mock-window {
+    background: #0e131b;
+    border: 1px solid #2d3b4e;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+
+  .mock-win-bar {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+
+  .mock-code {
+    font-family: "Consolas", "Meiryo", monospace;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #cbd5e1;
+  }
+
+  .manual-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .manual-item {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ai-outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+    flex: 1;
+  }
+
+  .ai-out-card {
+    background: #131c29;
+    border: 1px solid #2c3e55;
+    border-radius: 12px;
+    padding: 14px 16px;
+    opacity: 0.3;
+    transform: scale(0.97);
+    transition: all 0.35s ease;
+  }
+
+  .ai-out-card.ready {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.11);
+  }
+
+  .ai-out-head {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--emerald);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ai-out-body {
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.5;
+  }
+
+  /* ==================== SCENE 2: CONCLUSION ==================== */
+  .concl-box {
+    background: var(--bg-panel);
+    border: 2px solid var(--emerald);
+    border-radius: 24px;
+    padding: 46px 52px;
+    box-shadow: 0 0 48px rgba(16,185,129,0.14);
+  }
+
+  .concl-main {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.38;
+    margin-bottom: 34px;
+  }
+
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .vs-card {
+    border-radius: 16px;
+    padding: 26px 30px;
+  }
+  .vs-card.ng { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.45); }
+  .vs-card.ok { background: rgba(16,185,129,0.10); border: 2px solid var(--emerald); }
+
+  .vs-card h3 { font-size: 26px; margin-bottom: 14px; }
+  .vs-card ul { list-style: none; font-size: 21px; line-height: 1.85; color: #e2e8f0; }
+
+  /* ==================== SCENE 3: 3-LAYER ARCHITECTURE ==================== */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 8px;
+  }
+
+  .layer-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0.42;
+    transform: translateY(8px);
+    transition: all 0.35s ease;
+    min-height: 510px;
+  }
+
+  .layer-card.lit {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: var(--emerald);
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.18);
+  }
+
+  .layer-card.lit-amber {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: var(--amber);
+    box-shadow: 0 0 36px rgba(245, 158, 11, 0.18);
+  }
+
+  .layer-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: 0.08em;
+  }
+
+  .layer-card.lit-amber .layer-num { color: var(--amber); }
+
+  .layer-title { font-size: 30px; font-weight: 700; line-height: 1.3; }
+  .layer-sub   { font-size: 18px; color: var(--amber); font-weight: 700; }
+
+  .layer-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #e2e8f0;
+  }
+
+  .layer-points li {
+    padding-left: 22px;
+    position: relative;
+  }
+  .layer-points li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--emerald);
+    font-weight: 700;
+  }
+
+  .layer-footer {
+    margin-top: auto;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    font-size: 18px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  /* ==================== SCENE 4: 3 CONNECTION ROUTES ==================== */
+  .route-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .route-tab {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 22px;
+    opacity: 0.45;
+    transition: all 0.3s ease;
+  }
+
+  .route-tab.active {
+    opacity: 1;
+    border-color: var(--emerald);
+    background: rgba(16,185,129,0.12);
+  }
+
+  .route-tab .rt-no { font-size: 15px; font-weight: 700; color: var(--emerald); }
+  .route-tab .rt-nm { font-size: 23px; font-weight: 700; margin-top: 4px; }
+
+  .route-body {
+    background: var(--bg-panel);
+    border: 2px solid var(--emerald);
+    border-radius: 20px;
+    padding: 32px 36px;
+    min-height: 495px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .route-pane { display: none; }
+  .route-pane.active { display: block; }
+
+  .flow-3 {
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr 70px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .flow-box {
+    background: #0f1724;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px 24px;
+    min-height: 330px;
+  }
+
+  .flow-box.em { border: 2px solid var(--emerald); }
+  .flow-box.am { border: 2px solid var(--amber); }
+
+  .flow-box h4 { font-size: 21px; margin-bottom: 14px; color: var(--emerald); }
+  .flow-box.am h4 { color: var(--amber); }
+
+  .flow-arrow { text-align: center; font-size: 36px; font-weight: 700; color: var(--emerald); }
+
+  .pii-strike {
+    text-decoration: line-through;
+    color: #f87171;
+    background: rgba(239,68,68,0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .safe-chip {
+    display: inline-block;
+    background: var(--emerald-dim);
+    border: 1px solid var(--emerald);
+    color: #a7f3d0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+
+  .csv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Consolas", "Meiryo", monospace;
+    font-size: 16px;
+  }
+  .csv-table th, .csv-table td {
+    border: 1px solid #334155;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .csv-table th { background: #1e293b; color: var(--amber); }
+
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 12px;
+  }
+  .pipe-step {
+    background: #0f1724;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 280px;
+  }
+  .pipe-step.em { border-color: var(--emerald); }
+  .pipe-step.am { border-color: var(--amber); }
+  .pipe-step .ps-tag { font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 8px; }
+  .pipe-step h4 { font-size: 22px; margin-bottom: 12px; }
+  .pipe-step p { font-size: 17px; color: #cbd5e1; line-height: 1.65; }
+
+  /* ==================== SCENE 5: 2 RULES ==================== */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .rule-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 36px 38px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    opacity: 0.42;
+    transition: all 0.35s ease;
+  }
+
+  .rule-card.lit {
+    opacity: 1;
+    border-color: var(--amber);
+    box-shadow: 0 0 36px rgba(245, 158, 11, 0.18);
+  }
+
+  .rule-card.lit-em {
+    opacity: 1;
+    border-color: var(--emerald);
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.18);
+  }
+
+  .rule-title { font-size: 32px; font-weight: 700; line-height: 1.35; }
+  .rule-desc  { font-size: 21px; line-height: 1.7; color: #cbd5e1; }
+
+  .rule-box {
+    margin-top: auto;
+    background: #0f1724;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px 24px;
+    font-size: 19px;
+    line-height: 1.75;
+  }
+
+  /* ==================== SCENE 6: SUMMARY & CTA ==================== */
+  .summary-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .summary-top {
+    background: var(--bg-panel);
+    border: 2px solid var(--emerald);
+    border-radius: 20px;
+    padding: 30px 40px;
+  }
+
+  .summary-top h2 { font-size: 36px; margin-bottom: 12px; }
+  .summary-top p  { font-size: 22px; color: #cbd5e1; line-height: 1.6; }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+  }
+
+  .cta-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 34px;
+    opacity: 0.45;
+    transition: all 0.35s ease;
+  }
+
+  .cta-card.lit-em {
+    opacity: 1;
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.10);
+    box-shadow: 0 0 36px rgba(16, 185, 129, 0.18);
+  }
+
+  .cta-card.lit-am {
+    opacity: 1;
+    border-color: var(--amber);
+    background: rgba(245, 158, 11, 0.10);
+    box-shadow: 0 0 36px rgba(245, 158, 11, 0.18);
+  }
+
+  .cta-card h3 { font-size: 28px; margin-bottom: 14px; }
+  .cta-card p  { font-size: 20px; line-height: 1.7; color: #e2e8f0; }
+
+  /* Subtle subtitle-safe footer guide */
+  .sub-safe-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 112px;
+    background: linear-gradient(180deg, rgba(17,22,31,0) 0%, rgba(10,14,22,0.88) 45%, rgba(10,14,22,0.96) 100%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div class="brand-name">歯科AIラボ｜@zero_admin_dr</div>
+      <div class="brand-sub">EP.02 自動化設計</div>
+    </div>
+    <nav class="chapters" id="chapterBar">
+      <div class="chap-pill" data-chap="0">01 導入</div>
+      <div class="chap-pill" data-chap="1">02 実演比較</div>
+      <div class="chap-pill" data-chap="2">03 結論</div>
+      <div class="chap-pill" data-chap="3">04 3層構造</div>
+      <div class="chap-pill" data-chap="4">05 3つのルート</div>
+      <div class="chap-pill" data-chap="5">06 2つの鉄則</div>
+      <div class="chap-pill" data-chap="6">07 まとめ</div>
+    </nav>
+    <div class="timer" id="timerDisplay">00:00 / 04:38</div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+
+    <!-- SCENE 0: HOOK (0:00 - 0:10) -->
+    <section class="scene active" id="scene-0">
+      <div class="hook-wrap">
+        <div>
+          <div class="badge badge-emerald">EPISODE 02 ｜ 歯科医院のAI自動化アーキテクチャ</div>
+          <h1 class="hook-hero-title">
+            電子カルテは<span class="hl-amber">変えるな。</span><br>
+            既存システムの裏に<br>
+            <span class="hl-emerald">『AIの頭脳』</span>を繋ぐ自動化設計
+          </h1>
+          <div class="hook-pills">
+            <div class="hook-pill am">買い替え不要</div>
+            <div class="hook-pill em">裏側でAI直結</div>
+          </div>
+          <p class="hook-sub">
+            レセコン・電子カルテはそのまま残し、診療後の書類作成を<br>
+            <strong style="color:#fff">15〜20分 → 約30秒</strong> に圧縮する実務設計を画面で解説します。
+          </p>
+        </div>
+        <div class="hook-diagram">
+          <div class="diag-node">
+            <div class="diag-label">EXISTING SYSTEM（変更なし）</div>
+            <div class="diag-val">既存 電子カルテ・レセコン</div>
+          </div>
+          <div class="diag-arrow">▼ 匿名診療メモを連携</div>
+          <div class="diag-node em">
+            <div class="diag-label" style="color:var(--emerald)">EXTERNAL AI BRAIN</div>
+            <div class="diag-val">外付け『AIの頭脳』</div>
+          </div>
+          <div class="diag-arrow" style="color:var(--amber)">▼ 約30秒で一括生成</div>
+          <div class="diag-node am">
+            <div class="diag-label" style="color:var(--amber)">AUTO OUTPUT</div>
+            <div class="diag-val">説明文・自費見積・フォロー・院長タスク</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 1: BEFORE / AFTER DEMO (0:10 - 0:47.6) -->
+    <section class="scene" id="scene-1">
+      <div class="badge badge-emerald">BEFORE / AFTER ｜ 診療後の書類作成ワークフロー比較（ダミー画面）</div>
+      <div class="ba-grid">
+        <!-- LEFT: BEFORE -->
+        <div class="ba-col" id="baBefore">
+          <div class="ba-head">
+            <div class="ba-title">従来：手作業で1つずつ作成</div>
+            <div class="ba-time slow">15〜20分 / 1件</div>
+          </div>
+          <div class="mock-window">
+            <div class="mock-win-bar">
+              <span>既存 電子カルテ / レセコン（画面を目視確認）</span>
+              <span style="color:var(--amber)">手入力中…</span>
+            </div>
+            <div class="mock-code">
+              [ダミー症例] 40代・女性 / 右下6番(46)<br>
+              主訴：既存メタルインレー脱離・二次カリエス<br>
+              方針：セラミックインレー vs 保険CAD/CAM説明
+            </div>
+          </div>
+          <div class="manual-list">
+            <div class="manual-item"><span>① Wordで患者向け治療計画書を手打ち</span><span style="color:var(--amber)">約7分</span></div>
+            <div class="manual-item"><span>② Excelで自費見積書・保証条件を転記</span><span style="color:var(--amber)">約5分</span></div>
+            <div class="manual-item"><span>③ 次回連絡・3日後フォローメモを作成</span><span style="color:var(--amber)">約4分</span></div>
+            <div class="manual-item"><span>④ 院長の確認タスクを付箋・カレンダー入力</span><span style="color:var(--amber)">約3分</span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AFTER -->
+        <div class="ba-col" id="baAfter">
+          <div class="ba-head">
+            <div class="ba-title">新設計：既存カルテ ＋ 外付けAIの頭脳</div>
+            <div class="ba-time fast">約30秒で一括生成</div>
+          </div>
+          <div class="mock-window" style="border-color:rgba(16,185,129,0.5)">
+            <div class="mock-win-bar">
+              <span style="color:var(--emerald)">既存カルテから匿名メモをそのまま投入（システム変更ゼロ）</span>
+              <span id="baStatus" style="color:var(--emerald)">待機中</span>
+            </div>
+            <div class="mock-code">
+              年齢性別: 40代女性 / 部位: 46 / 所見: In脱離・二次C<br>
+              希望: 審美性重視・保証比較あり（※氏名・IDは入力しない）
+            </div>
+          </div>
+          <div class="ai-outputs">
+            <div class="ai-out-card" id="aiOut1">
+              <div class="ai-out-head"><span>① 患者説明文</span><span>✓ 生成完了</span></div>
+              <div class="ai-out-body">専門用語を使わず、46番の脱離原因とセラミック／保険治療の違いを整理。</div>
+            </div>
+            <div class="ai-out-card" id="aiOut2">
+              <div class="ai-out-head"><span>② 自費見積書</span><span>✓ 生成完了</span></div>
+              <div class="ai-out-body">セラミックインレー ¥66,000（税込・5年保証）と保険比較表を自動反映。</div>
+            </div>
+            <div class="ai-out-card" id="aiOut3">
+              <div class="ai-out-head"><span>③ 3日後フォロー文面</span><span>✓ 生成完了</span></div>
+              <div class="ai-out-body">仮封の違和感確認と次回形成予約リマインドの丁寧な送信ドラフト。</div>
+            </div>
+            <div class="ai-out-card" id="aiOut4">
+              <div class="ai-out-head"><span>④ 院長確認タスク</span><span>✓ 生成完了</span></div>
+              <div class="ai-out-body">次回45分枠確保・シェードテイキング準備・同意書確認をチェックリスト化。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: CONCLUSION (0:47.6 - 1:06.1) -->
+    <section class="scene" id="scene-2">
+      <div class="concl-box">
+        <div class="badge badge-amber">CONCLUSION ｜ AI導入の最重要原則</div>
+        <h2 class="concl-main">
+          既存のレセコン・電子カルテは<span class="hl-amber">そのまま残す。</span><br>
+          外側に<span class="hl-emerald">『AIの頭脳』</span>を繋ぎ、役割を2つに分ける。
+        </h2>
+        <div class="vs-grid">
+          <div class="vs-card ng">
+            <h3 style="color:#fca5a5">✕ よくある失敗：全部入りシステムへ買い替え</h3>
+            <ul>
+              <li>・初期導入・移行に数百万円のコスト</li>
+              <li>・スタッフ全員の再教育で現場が疲弊</li>
+              <li>・AIの進化に合わせてシステム更新できない</li>
+            </ul>
+          </div>
+          <div class="vs-card ok">
+            <h3 style="color:var(--emerald)">◎ 推奨設計：既存システム ＋ 外付けAI</h3>
+            <ul>
+              <li>・既存レセコン／電子カルテの変更コストゼロ</li>
+              <li>・医院の業務フローを壊さず明日から開始</li>
+              <li>・外側のAIだけ最新モデルへ自在にアップデート</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: 3-LAYER ARCHITECTURE (1:06.1 - 2:07.4) -->
+    <section class="scene" id="scene-3">
+      <div class="badge badge-emerald">ARCHITECTURE ｜ 現場の混乱ゼロで定着する「3層構造」</div>
+      <h2 class="sec-title">受け皿・頭脳・承認を分離する3つのポイント</h2>
+      <div class="arch-grid">
+        <div class="layer-card" id="layer1">
+          <div class="layer-num">LAYER 01 ｜ 情報の受け皿</div>
+          <div class="layer-title">既存システムは<br>変えずに残す</div>
+          <div class="layer-sub">電子カルテ・レセコン</div>
+          <ul class="layer-points">
+            <li>保険算定・レセプト請求の正確性は非常に優秀</li>
+            <li>過去の処置履歴を保管するデータベースとして割り切る</li>
+            <li>数百万のコストと全員再教育の負担を回避</li>
+          </ul>
+          <div class="layer-footer">役割：正確な記録・請求の土台</div>
+        </div>
+
+        <div class="layer-card" id="layer2">
+          <div class="layer-num">LAYER 02 ｜ 自律的な思考と実行</div>
+          <div class="layer-title">AIの頭脳を<br>外付けする</div>
+          <div class="layer-sub">料金表・保証規定・ルール搭載</div>
+          <ul class="layer-points">
+            <li>断片メモから文脈を読み取り患者向けに翻訳</li>
+            <li>自費見積計算・フォロー文面・次タスクを一括下書き</li>
+            <li>システム変更なしで知能だけを最新化できる</li>
+          </ul>
+          <div class="layer-footer">役割：思考・構成・ドラフト生成</div>
+        </div>
+
+        <div class="layer-card" id="layer3">
+          <div class="layer-num">LAYER 03 ｜ 人間の最終判断</div>
+          <div class="layer-title">院長は朝15分の<br>最終承認だけ</div>
+          <div class="layer-sub">チェック → 微修正 → OK</div>
+          <ul class="layer-points">
+            <li>ゼロから書く負担をAIに任せ、判断だけに集中</li>
+            <li>臨床責任・患者対応品質は人間が確実に担保</li>
+            <li>現場の混乱ゼロで自動化が無理なく定着</li>
+          </ul>
+          <div class="layer-footer">役割：最終確認・意思決定</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: 3 CONNECTION ROUTES (2:07.4 - 3:21.4) -->
+    <section class="scene" id="scene-4">
+      <div class="badge badge-emerald">IMPLEMENTATION ｜ 現場でそのまま使える「3つの接続ルート」</div>
+      <div class="route-tabs">
+        <div class="route-tab" id="rtab-1">
+          <div class="rt-no">ROUTE 01 ｜ 明日から使える</div>
+          <div class="rt-nm">テキスト・クリップボード連携</div>
+        </div>
+        <div class="route-tab" id="rtab-2">
+          <div class="rt-no">ROUTE 02 ｜ 翌日の準備を自動化</div>
+          <div class="rt-nm">CSV・日計データ連携</div>
+        </div>
+        <div class="route-tab" id="rtab-3">
+          <div class="rt-no">ROUTE 03 ｜ フォルダ保存で自動起動</div>
+          <div class="rt-nm">クラウド半自動パイプライン</div>
+        </div>
+      </div>
+
+      <div class="route-body">
+        <!-- Route 0: Overview -->
+        <div class="route-pane active" id="rpane-0">
+          <h3 style="font-size:32px;margin-bottom:24px;">既存システムを改造せず、出力データだけで繋ぐ3段階</h3>
+          <div class="arch-grid" style="margin-top:0">
+            <div class="panel" style="border-color:var(--emerald)">
+              <div style="color:var(--emerald);font-weight:700;margin-bottom:8px">LEVEL 1（最短・即時）</div>
+              <div style="font-size:24px;font-weight:700;margin-bottom:10px">テキスト＆クリップボード</div>
+              <p style="font-size:18px;color:#cbd5e1;line-height:1.6">カルテメモから匿名情報だけをコピーしてAIに貼付。設定不要で明日から稼働。</p>
+            </div>
+            <div class="panel" style="border-color:var(--amber)">
+              <div style="color:var(--amber);font-weight:700;margin-bottom:8px">LEVEL 2（日次バッチ）</div>
+              <div style="font-size:24px;font-weight:700;margin-bottom:10px">CSV＆日計データ</div>
+              <p style="font-size:18px;color:#cbd5e1;line-height:1.6">夕方の予約・日計CSVを1つ出力して翌日アポ全体の確認事項を一括抽出。</p>
+            </div>
+            <div class="panel" style="border-color:var(--emerald)">
+              <div style="color:var(--emerald);font-weight:700;margin-bottom:8px">LEVEL 3（半自動運用）</div>
+              <div style="font-size:24px;font-weight:700;margin-bottom:10px">クラウド自動パイプライン</div>
+              <p style="font-size:18px;color:#cbd5e1;line-height:1.6">Googleドライブ保存をトリガーに裏側で自動生成。翌朝は承認のみ。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route 1 -->
+        <div class="route-pane" id="rpane-1">
+          <div class="flow-3">
+            <div class="flow-box am">
+              <h4>① 既存カルテの処置メモ</h4>
+              <div class="mock-code" style="font-size:17px">
+                <span class="pii-strike">患者氏名：サンプル花子（除外）</span><br>
+                <span class="pii-strike">カルテID：00012345（除外）</span><br><br>
+                <span class="safe-chip">年齢・性別：40代 女性</span><br>
+                <span class="safe-chip">歯式：46（右下6番）</span><br>
+                <span class="safe-chip">処置方針：二次C除去→自費In説明</span>
+              </div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box em">
+              <h4>② 匿名データのみAIへ貼付</h4>
+              <p style="font-size:18px;line-height:1.7;color:#e2e8f0">
+                医院の<strong style="color:var(--emerald)">料金表・保証規定・説明ルール</strong>を読み込み済みのAIへコピー＆ペースト。<br><br>
+                個人識別情報を含めないため、セキュリティ面でも安全に運用可能。
+              </p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box em">
+              <h4>③ 3種の書類ドラフト出力</h4>
+              <ul class="layer-points" style="font-size:18px">
+                <li>患者説明用・治療計画書</li>
+                <li>自費見積＆保証比較表</li>
+                <li>3日後フォロー文面</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route 2 -->
+        <div class="route-pane" id="rpane-2">
+          <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;align-items:center">
+            <div>
+              <h4 style="font-size:22px;color:var(--amber);margin-bottom:12px">夕方出力：翌日予約CSV（ダミー・匿名コード化）</h4>
+              <table class="csv-table">
+                <thead>
+                  <tr><th>時間</th><th>コード</th><th>区分</th><th>処置メモ</th><th>技工物</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>09:30</td><td>PT-101</td><td>初診</td><td>右下痛・Web問診済</td><td>なし</td></tr>
+                  <tr><td>10:30</td><td>PT-102</td><td>再診</td><td>46 自費カウンセリング</td><td>なし</td></tr>
+                  <tr><td>11:30</td><td>PT-103</td><td>セット</td><td>26 ジルコニアCr装着</td><td>ラボ納品確認</td></tr>
+                  <tr><td>14:00</td><td>PT-104</td><td>初診</td><td>審美相談・ホワイトニング</td><td>なし</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flow-box em" style="min-height:auto">
+              <h4>AIスキャン結果（翌朝ブリーフィング）</h4>
+              <ul class="layer-points" style="font-size:19px">
+                <li><strong style="color:var(--amber)">初診の問診確認（2件）</strong>：PT-101 / PT-104 の既往・主訴要約</li>
+                <li><strong style="color:var(--emerald)">自費カウンセリング対象（1件）</strong>：PT-102 料金比較資料を事前用意</li>
+                <li><strong style="color:var(--amber)">技工物の到着確認（1件）</strong>：PT-103 ラボ納品チェック必須</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route 3 -->
+        <div class="route-pane" id="rpane-3">
+          <h4 style="font-size:24px;margin-bottom:16px;color:var(--emerald)">Googleドライブ特定フォルダを起点にした半自動パイプライン</h4>
+          <div class="pipeline-row">
+            <div class="pipe-step am">
+              <div class="ps-tag">STEP 1 ｜ 夕方</div>
+              <h4>フォルダへ保存</h4>
+              <p>匿名化したテキスト・日計CSVを<br><code style="color:var(--amber)">01_Input/</code> フォルダへ保存するだけ。</p>
+            </div>
+            <div class="pipe-step em">
+              <div class="ps-tag">STEP 2 ｜ 自動検知</div>
+              <h4>裏側で自動起動</h4>
+              <p>GAS / 自動化スクリプトが新規ファイルを検知し、AIの頭脳へ自動送信。</p>
+            </div>
+            <div class="pipe-step em">
+              <div class="ps-tag">STEP 3 ｜ 自動格納</div>
+              <h4>ドラフトを出力</h4>
+              <p>生成された説明文・見積・確認リストを<br><code style="color:var(--emerald)">02_Drafts/</code> フォルダへ自動格納。</p>
+            </div>
+            <div class="pipe-step am">
+              <div class="ps-tag">STEP 4 ｜ 翌朝15分</div>
+              <h4>院長が修正・承認</h4>
+              <p>出来上がったドラフトを開いてチェック＆承認するだけで完了。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: 2 IRONCLAD RULES (3:21.4 - 4:00.0) -->
+    <section class="scene" id="scene-5">
+      <div class="badge badge-amber">ESSENTIAL RULES ｜ 安全かつ確実に定着させる「2つの鉄則」</div>
+      <h2 class="sec-title">この自動化設計で絶対に外してはいけないルール</h2>
+      <div class="rules-grid">
+        <div class="rule-card" id="rule1">
+          <div class="badge badge-amber" style="margin-bottom:0">鉄則 01 ｜ セキュリティ</div>
+          <div class="rule-title">患者の個人識別情報は<br><span class="hl-amber">AIに渡さない</span></div>
+          <p class="rule-desc">
+            AIの頭脳に渡すのは<strong>匿名化された臨床データと業務条件だけ</strong>に限定します。
+          </p>
+          <div class="rule-box">
+            <div><span style="color:#f87171;font-weight:700">✕ 渡さない：</span>患者氏名・カルテ番号・住所・電話番号・保険証情報</div>
+            <div style="margin-top:8px"><span style="color:var(--emerald);font-weight:700">◎ 渡す情報：</span>年齢帯・性別・歯式・処置方針・料金条件</div>
+            <div style="margin-top:8px;color:var(--amber);font-weight:700">→ 最終的な氏名・ID差し込みは既存の院内テンプレート側で実施</div>
+          </div>
+        </div>
+
+        <div class="rule-card" id="rule2">
+          <div class="badge badge-emerald" style="margin-bottom:0">鉄則 02 ｜ 現場定着</div>
+          <div class="rule-title">最初から全スタッフに<br><span class="hl-emerald">使わせようとしない</span></div>
+          <p class="rule-desc">
+            まずは<strong>院長自身の診療後メモ・翌日確認業務</strong>から小さく置き換えます。
+          </p>
+          <div class="rule-box">
+            <div><strong style="color:var(--emerald)">Phase 1：</strong>院長ひとりで「1日15分の承認」で回る実感を掴む</div>
+            <div style="margin-top:8px"><strong style="color:var(--amber)">Phase 2：</strong>型が固まってから受付・衛生士業務へ段階展開</div>
+            <div style="margin-top:8px;color:#cbd5e1">→ 現場の抵抗感ゼロで定着させる最短ルート</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: SUMMARY & CTA (4:00.0 - 4:38.3) -->
+    <section class="scene" id="scene-6">
+      <div class="summary-wrap">
+        <div class="summary-top">
+          <div class="badge badge-emerald" style="margin-bottom:12px">SUMMARY ｜ 第2回まとめ</div>
+          <h2>既存システムは<span class="hl-amber">情報の受け皿</span>、外側に<span class="hl-emerald">AIの頭脳</span>を直結する</h2>
+          <p>高額なシステムリプレイスなしで、歯科医院の診療後書類・翌日準備は大幅に圧縮できます。</p>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-card" id="ctaLine">
+            <div class="badge badge-emerald" style="margin-bottom:12px">FREE GIFT ｜ 概要欄の公式LINEで無料配布</div>
+            <h3>3種書類一括生成の設計図＆プロンプト一式</h3>
+            <p>
+              今回実演した既存カルテメモからの自動化ロードマップを公式LINEで無料配布中です。<br><br>
+              <strong style="color:var(--emerald)">まずは今日の診療後、匿名カルテメモ1件をAIに渡すところから試してみてください。</strong>
+            </p>
+          </div>
+
+          <div class="cta-card" id="ctaNext">
+            <div class="badge badge-amber" style="margin-bottom:12px">NEXT EPISODE ｜ 次回予告</div>
+            <h3>自院専用の「AIの頭脳」構築手順を実演</h3>
+            <p>
+              次回は、自院専用の<strong>料金表・保証規定・院内ルール</strong>をAIに学習させ、<br><br>
+              <strong style="color:var(--amber)">誰が使っても同じ精度で出力させる具体的な構築手順</strong>を画面で実演します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sub-safe-bar"></div>
+  </main>
+</div>
+
+<script>
+  // Exact total duration synced to ep2_voice_full.wav (Aoyama speaker=13, 278.315s)
+  const TOTAL_SEC = 278.315;
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.min(sec, TOTAL_SEC));
+    const m = Math.floor(s / 60);
+    const r = Math.floor(s % 60);
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function renderAt(e) {
+    const clamped = Math.max(0, Math.min(e, TOTAL_SEC));
+    document.getElementById("timerDisplay").textContent = `${fmtTime(clamped)} / ${fmtTime(TOTAL_SEC)}`;
+    document.getElementById("progressFill").style.width = ((clamped / TOTAL_SEC) * 100).toFixed(2) + "%";
+
+    // Exact chapter transitions matched to ep2_subtitles.srt
+    let chap = 0;
+    if (e >= 240.0)      chap = 6; // 4:00.0 まとめ & LINE & 次回予告
+    else if (e >= 201.4) chap = 5; // 3:21.4 2つの鉄則
+    else if (e >= 127.4) chap = 4; // 2:07.4 3つの接続ルート
+    else if (e >= 66.1)  chap = 3; // 1:06.1 3層アーキテクチャ
+    else if (e >= 47.6)  chap = 2; // 0:47.6 結論カード
+    else if (e >= 10.0)  chap = 1; // 0:10.0 ビフォーアフター実演
+    else                 chap = 0; // 0:00.0 フック画面
+
+    for (let i = 0; i <= 6; i++) {
+      document.getElementById("scene-" + i).classList.toggle("active", i === chap);
+      const pill = document.querySelector(`.chap-pill[data-chap="${i}"]`);
+      pill.classList.toggle("active", i === chap);
+      pill.classList.toggle("done", i < chap);
+    }
+
+    // Scene 1 sub-animations (Before -> After + 4 AI outputs)
+    if (chap === 1) {
+      const beforeEl = document.getElementById("baBefore");
+      const afterEl = document.getElementById("baAfter");
+      const isAfter = e >= 24.9;
+      beforeEl.classList.toggle("focus-before", !isAfter);
+      afterEl.classList.toggle("focus-after", isAfter);
+
+      const st = document.getElementById("baStatus");
+      if (!isAfter) st.textContent = "待機中";
+      else if (e < 37.8) st.textContent = "AIの頭脳へ送信中…";
+      else st.textContent = "約30秒で4種一括生成 完了";
+
+      document.getElementById("aiOut1").classList.toggle("ready", e >= 37.8);
+      document.getElementById("aiOut2").classList.toggle("ready", e >= 39.5);
+      document.getElementById("aiOut3").classList.toggle("ready", e >= 41.4);
+      document.getElementById("aiOut4").classList.toggle("ready", e >= 43.2);
+    }
+
+    // Scene 3 sub-animations (Layer 1 -> Layer 2 -> Layer 3 -> All 3)
+    if (chap === 3) {
+      const l1 = document.getElementById("layer1");
+      const l2 = document.getElementById("layer2");
+      const l3 = document.getElementById("layer3");
+      const allLit = e >= 120.3;
+      l1.classList.toggle("lit", allLit || (e >= 66.1 && e < 88.9));
+      l2.classList.toggle("lit", allLit || (e >= 88.9 && e < 111.8));
+      l3.classList.toggle("lit-amber", allLit || (e >= 111.8));
+    }
+
+    // Scene 4 sub-animations (Overview -> Route 1 -> Route 2 -> Route 3)
+    if (chap === 4) {
+      let rIdx = 0;
+      if (e >= 182.5)      rIdx = 3; // 3:02.5 ルート3
+      else if (e >= 158.9) rIdx = 2; // 2:38.9 ルート2
+      else if (e >= 134.9) rIdx = 1; // 2:14.9 ルート1
+      else                 rIdx = 0; // 2:07.4 導入
+
+      for (let k = 0; k <= 3; k++) {
+        document.getElementById("rpane-" + k).classList.toggle("active", k === rIdx);
+      }
+      for (let k = 1; k <= 3; k++) {
+        document.getElementById("rtab-" + k).classList.toggle("active", k === rIdx);
+      }
+    }
+
+    // Scene 5 sub-animations (Rule 1 -> Rule 2)
+    if (chap === 5) {
+      const r1 = document.getElementById("rule1");
+      const r2 = document.getElementById("rule2");
+      const showR2 = e >= 223.2; // 3:43.2 2つ目
+      r1.classList.toggle("lit", e >= 206.7 && !showR2);
+      r2.classList.toggle("lit-em", showR2);
+      if (e < 206.7) {
+        r1.classList.add("lit");
+        r2.classList.add("lit-em");
+      }
+    }
+
+    // Scene 6 sub-animations (Summary -> LINE CTA -> Next Episode)
+    if (chap === 6) {
+      const ctaLine = document.getElementById("ctaLine");
+      const ctaNext = document.getElementById("ctaNext");
+      ctaLine.classList.toggle("lit-em", e >= 251.1);
+      ctaNext.classList.toggle("lit-am", e >= 266.8);
+    }
+  }
+
+  // Preview mode support (?preview=140)
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("preview")) {
+    renderAt(parseFloat(params.get("preview")) || 0);
+  } else {
+    let lastSig = null;
+    let t0 = null;
+    renderAt(0);
+
+    setInterval(async () => {
+      try {
+        const res = await fetch("start_signal.txt?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const txt = (await res.text()).trim();
+          if (txt === "WAIT") {
+            lastSig = "WAIT";
+            t0 = null;
+            renderAt(0);
+          } else if (txt && txt !== lastSig) {
+            lastSig = txt;
+            t0 = performance.now();
+          }
+        }
+      } catch (err) {}
+    }, 100);
+
+    setInterval(() => {
+      if (t0 !== null) {
+        renderAt((performance.now() - t0) / 1000.0);
+      }
+    }, 100);
+  }
+</script>
+</body>
+</html>

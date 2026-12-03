@@ -1,7 +1,27 @@
 # 公開対象外のローカル作業フォルダ・一時ファイル
-youtube_ep1/
 diagnosis_app/
+sns_auto/
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# YouTube 制作資産配下のメディア・一時生成ファイル（動画・音声・プロジェクト・中間字幕）
+youtube/**/*.mp4
+youtube/**/*.mov
+youtube/**/*.mkv
+youtube/**/*.wav
+youtube/**/*.mp3
+youtube/**/*.m4a
+youtube/**/*.ass
+youtube/**/*.vvproj
+
+# YouTube 制作資産配下の生成画像は除外し、完成サムネイルのみ追跡対象にする
+youtube/**/*.png
+youtube/**/*.jpg
+youtube/**/*.jpeg
+youtube/**/*.webp
+!youtube/**/*thumbnail*.png
+!youtube/**/*thumbnail*.jpg
+!youtube/**/*thumbnail*.jpeg
+!youtube/**/*thumbnail*.webp
