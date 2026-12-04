@@ -4,42 +4,79 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>医院AI自動化タイプ診断｜歯科AIラボ</title>
+<meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1a202c" media="(prefers-color-scheme: dark)" />
+<meta name="description" content="無料・1分・12問の4択タップで、あなたの歯科医院がAIで「どこから」自動化すべきかが分かるタイプ診断。現場あるある・強みと弱み・スタッフとの相性・最初の一手まで結果をすべて無料公開中。｜歯科AIラボ" />
+<link rel="canonical" href="https://zero-admin-dr.github.io/dental-ai-diagnosis/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:site_name" content="歯科AIラボ" />
+<meta property="og:title" content="歯科医院AI自動化タイプ診断｜歯科AIラボ" />
+<meta property="og:description" content="無料・1分・12問｜あなたの歯科医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
+<meta property="og:url" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/" />
+<meta property="og:image" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/ogp.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="歯科医院AI自動化タイプ診断｜歯科AIラボ（DE / DG / TE / TG）" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="歯科医院AI自動化タイプ診断｜歯科AIラボ" />
+<meta name="twitter:description" content="無料・1分・12問｜あなたの歯科医院はどこから自動化すべきか？ 現場あるある・強み弱み・相性・最初の一手まで全結果を無料公開。" />
+<meta name="twitter:image" content="https://zero-admin-dr.github.io/dental-ai-diagnosis/ogp.png" />
+<link rel="icon" href="logo.jpg" type="image/jpeg" />
+<link rel="apple-touch-icon" href="logo.jpg" />
+<title>歯科医院AI自動化タイプ診断｜歯科AIラボ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* ブランドカラー（歯科AIラボ: ダークグレー／チャコール × エメラルド × アンバー / ネイビー・ブルー系不使用） */
 :root{
-  --bg:#f2f7f6;
+  --bg:#f8f9fa;
   --surface:#ffffff;
-  --surface2:#e6f2ef;
-  --ink:#12312e;
-  --ink2:#3d5a56;
-  --muted:#6b8581;
-  --line:#d7e6e2;
-  --teal:#0f766e;
-  --teal-dark:#115e59;
-  --teal-light:#ccfbf1;
-  --teal-mid:#14b8a6;
-  --accent:#0d9488;
+  --surface2:#eef2f3;
+  --ink:#2d3748;
+  --ink2:#4a5568;
+  --muted:#718096;
+  --line:#e2e8f0;
+  --teal:#059669;
+  --teal-dark:#047857;
+  --teal-text:#047857;
+  --teal-light:#d1fae5;
+  --teal-mid:#10b981;
+  --btn-primary-bg:#059669;
+  --btn-primary-hover:#047857;
+  --accent:#d97706;
+  --accent-hover:#b45309;
+  --accent-text:#b45309;
+  --accent-soft:rgba(217,119,6,.12);
   --line-green:#06c755;
   --line-green-dark:#05a648;
-  --shadow:0 10px 30px rgba(15,118,110,.10);
+  --x-bg:#1f2937;
+  --x-hover:#111827;
+  --shadow:0 10px 30px rgba(5,150,105,.10);
   --radius:20px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0c1a18;
-    --surface:#142824;
-    --surface2:#1a332f;
-    --ink:#e6f4f1;
-    --ink2:#b7d1cc;
-    --muted:#8fb0aa;
-    --line:#24443f;
-    --teal:#2dd4bf;
-    --teal-dark:#5eead4;
-    --teal-light:#134e4a;
+    --bg:#1a202c;
+    --surface:#2d3748;
+    --surface2:#3b4659;
+    --ink:#f7fafc;
+    --ink2:#e2e8f0;
+    --muted:#a0aec0;
+    --line:#4a5568;
+    --teal:#10b981;
+    --teal-dark:#047857;
+    --teal-text:#34d399;
+    --teal-light:#064e3b;
+    --btn-primary-bg:#059669;
+    --btn-primary-hover:#047857;
+    --accent:#f59e0b;
+    --accent-hover:#d97706;
+    --accent-text:#fbbf24;
+    --accent-soft:rgba(245,158,11,.18);
+    --x-bg:#111827;
+    --x-hover:#000000;
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
 }
@@ -51,32 +88,47 @@ body{
   color:var(--ink);
   font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, -apple-system, sans-serif;
   line-height:1.7;
+  -webkit-font-smoothing:antialiased;
 }
-button{font-family:inherit; cursor:pointer; min-height:48px;}
-a{color:var(--teal-dark)}
-.wrap{max-width:600px; margin:0 auto; padding:0 16px 48px;}
+button{font-family:inherit; cursor:pointer; min-height:48px; -webkit-tap-highlight-color:transparent;}
+button:focus-visible, a:focus-visible{
+  outline:2.5px solid var(--teal);
+  outline-offset:2px;
+}
+a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
+.wrap{
+  max-width:600px;
+  margin:0 auto;
+  padding:0 16px calc(48px + env(safe-area-inset-bottom, 0px));
+}
 
-/* brand strip */
+/* Brand Header */
 .brand{
-  display:flex; align-items:center; gap:10px;
+  display:flex; align-items:center; gap:12px;
   padding:18px 2px 6px;
 }
 .brand-mark{
-  width:38px;height:38px;border-radius:11px;
-  background:var(--teal); color:#fff;
-  display:grid; place-items:center; font-weight:900; font-size:19px; letter-spacing:-.02em;
+  width:46px;height:46px;border-radius:50%;
+  background:#1a202c; color:#fff;
+  display:grid; place-items:center; overflow:hidden;
   flex:none;
+  border:1.5px solid rgba(16,185,129,.45);
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.brand-mark img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transform:scale(1.06);
 }
 .brand-name{font-weight:800; font-size:15px; letter-spacing:.04em; line-height:1.2}
 .brand-sub{font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.06em}
 
-/* views */
+/* Views */
 .view{display:none}
-.view.active{display:block; animation:fadeIn .28s ease both}
+.view.active{display:block; animation:fadeIn .26s ease both}
 @keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .view.active{animation:none} }
 
-/* landing */
+/* Landing */
 .hero{
   background:var(--surface);
   border:1px solid var(--line);
@@ -86,18 +138,21 @@ a{color:var(--teal-dark)}
   margin-top:14px;
 }
 .hero-badge{
-  display:inline-flex; align-items:center; gap:6px;
-  background:var(--surface2); color:var(--teal-dark);
-  font-size:12px; font-weight:700; letter-spacing:.05em;
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:7px;
+  background:var(--accent-soft); color:var(--accent-text);
+  font-size:12px; font-weight:800; letter-spacing:.05em;
   padding:5px 12px; border-radius:999px;
 }
+.hero-badge::before{
+  content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;
+}
 .hero h1{
-  font-size:30px; line-height:1.3; font-weight:900; letter-spacing:.01em;
+  font-size:28px; line-height:1.3; font-weight:900; letter-spacing:.01em;
   margin:16px 0 6px;
 }
 .hero h1 .hl{color:var(--teal)}
-.hero-lead{font-size:16.5px; font-weight:700; line-height:1.6; margin:10px 0 4px}
-.hero-desc{font-size:14.5px; color:var(--ink2); margin:6px 0 0}
+.hero-lead{font-size:16px; font-weight:700; line-height:1.6; margin:10px 0 4px}
+.hero-desc{font-size:14px; color:var(--ink2); margin:6px 0 0}
 .hero-points{
   list-style:none; margin:20px 0 0; padding:16px 16px 14px;
   background:var(--surface2); border-radius:14px;
@@ -105,200 +160,550 @@ a{color:var(--teal-dark)}
 }
 .hero-points li{display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:600}
 .check{
-  width:22px;height:22px;border-radius:50%; background:var(--teal); color:#fff;
+  width:22px;height:22px;border-radius:50%; background:var(--btn-primary-bg); color:#fff;
   display:grid; place-items:center; font-size:13px; flex:none; margin-top:1px; font-weight:900;
 }
 .btn-primary{
   display:flex; align-items:center; justify-content:center; gap:8px;
   width:100%; border:none; border-radius:14px;
-  background:var(--teal); color:#fff;
+  background:var(--btn-primary-bg); color:#fff;
   font-size:17px; font-weight:800; letter-spacing:.03em;
   padding:16px 20px; margin-top:22px;
-  box-shadow:0 8px 20px rgba(15,118,110,.28);
+  box-shadow:0 8px 20px rgba(5,150,105,.28);
   transition:transform .12s ease, background .15s ease;
 }
 .btn-primary:active{transform:scale(.985)}
-.btn-primary:hover{background:var(--teal-dark)}
-.hero-note{font-size:11.5px; color:var(--muted); line-height:1.6; margin:14px 2px 0}
+@media (hover: hover){
+  .btn-primary:hover{background:var(--btn-primary-hover)}
+}
+.hero-note{font-size:11.5px; color:var(--muted); line-height:1.75; margin:16px 2px 0}
+
 .how{
   margin-top:18px; background:var(--surface); border:1px solid var(--line);
   border-radius:var(--radius); padding:20px 22px;
 }
 .how h2{font-size:15px; margin:0 0 12px; font-weight:800}
-.how ol{margin:0; padding:0; list-style:none; display:grid; gap:12px; counter-reset:step}
+.how ol{margin:0; padding:0; list-style:none; display:grid; gap:12px}
 .how li{display:flex; gap:12px; font-size:14px; color:var(--ink2)}
 .how li b{color:var(--ink)}
 .step-num{
-  width:26px;height:26px;border-radius:50%; border:2px solid var(--teal); color:var(--teal-dark);
+  width:26px;height:26px;border-radius:50%; border:2px solid var(--teal); color:var(--teal-text);
   display:grid; place-items:center; font-size:13px; font-weight:800; flex:none; margin-top:1px;
 }
+
 .types-preview{margin-top:18px}
 .types-preview h2{font-size:13px; letter-spacing:.08em; color:var(--muted); margin:0 2px 10px; font-weight:700}
+.code-legend{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:12px 14px; margin-bottom:10px; display:grid; gap:6px;
+  font-size:12.5px; color:var(--ink2); line-height:1.5;
+}
+.code-legend-title{
+  font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.05em; margin-bottom:1px;
+}
+.code-legend-row{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+.code-legend-axis{font-weight:700; color:var(--ink); white-space:nowrap}
+.code-legend-item{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.code-pill{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:20px; padding:1px 6px; border-radius:6px;
+  background:var(--surface2); color:var(--teal-text);
+  font-weight:900; font-size:12px; letter-spacing:.04em;
+}
+.code-pill.amber{background:var(--accent-soft); color:var(--accent-text)}
+.code-legend-sep{color:var(--muted)}
 .types-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .type-chip{
-  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 13px;
+  display:flex; flex-direction:column;
 }
 .type-chip .code{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--teal)}
-.type-chip .tname{font-size:14.5px; font-weight:800; margin-top:2px; line-height:1.4}
-.type-chip .tdesc{font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5}
+.type-chip .tname{font-size:14.5px; font-weight:800; margin-top:2px; line-height:1.35}
+.type-chip .tsub{font-size:11.5px; color:var(--ink2); font-weight:600; margin-top:1px}
+.type-chip .tdesc{
+  display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px;
+  font-size:11px; color:var(--muted); margin-top:6px; line-height:1.4;
+}
+.type-chip .tdesc span{white-space:nowrap}
+.type-chip .timg{
+  font-size:12px; font-weight:600; color:var(--ink2); line-height:1.5;
+  margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);
+}
 
-/* quiz */
-.quiz-head{padding-top:20px}
+/* Quiz */
+.quiz-head{padding-top:16px}
 .progress-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700}
 .progress-meta .qcount{font-size:15px}
-.progress-meta .qcount span{color:var(--teal); font-size:20px; font-weight:900}
+.progress-meta .qcount span{color:var(--teal); font-size:21px; font-weight:900}
 .progress-track{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:8px}
 .progress-fill{height:100%; background:var(--teal); border-radius:999px; transition:width .3s ease; width:0%}
 @media (prefers-reduced-motion: reduce){ .progress-fill{transition:none} }
 .axis-tag{
-  display:inline-block; margin-top:16px; font-size:11.5px; font-weight:700; letter-spacing:.06em;
-  color:var(--teal-dark); background:var(--surface2); padding:4px 11px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:800; letter-spacing:.05em;
+  color:var(--teal-text); background:var(--surface2); padding:4px 11px; border-radius:999px;
+}
+.axis-tag.axis-2{
+  color:var(--accent-text); background:var(--accent-soft);
 }
 .quiz-card{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  box-shadow:var(--shadow); padding:24px 20px 20px; margin-top:12px;
+  box-shadow:var(--shadow); padding:22px 18px 18px; margin-top:12px;
 }
-.quiz-q{font-size:19px; font-weight:800; line-height:1.55; margin:10px 0 20px}
+.quiz-q{font-size:18px; font-weight:800; line-height:1.55; margin:12px 0 18px}
 .options{display:grid; gap:10px}
 .option-btn{
   width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface);
-  color:var(--ink); border-radius:14px; padding:15px 16px;
-  font-size:15px; font-weight:600; line-height:1.55;
+  color:var(--ink); border-radius:14px; padding:14px 15px;
+  font-size:14.5px; font-weight:600; line-height:1.55;
   display:flex; gap:12px; align-items:flex-start;
   transition:border-color .12s ease, background .12s ease, transform .08s ease;
   min-height:56px;
 }
-.option-btn:hover{border-color:var(--teal-mid); background:var(--surface2)}
+@media (hover: hover){
+  .option-btn:hover{border-color:var(--teal-mid); background:var(--surface2)}
+}
 .option-btn:active{transform:scale(.99)}
 .option-btn.selected{border-color:var(--teal); background:var(--teal-light)}
 .opt-letter{
-  width:26px;height:26px;border-radius:8px; background:var(--surface2); color:var(--teal-dark);
+  width:26px;height:26px;border-radius:8px; background:var(--surface2); color:var(--teal-text);
   display:grid; place-items:center; font-size:13px; font-weight:800; flex:none; margin-top:1px;
 }
-.option-btn.selected .opt-letter{background:var(--teal); color:#fff}
-.quiz-hint{text-align:center; font-size:12px; color:var(--muted); margin-top:16px}
+.option-btn.selected .opt-letter{background:var(--btn-primary-bg); color:#fff}
+.quiz-footer{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-top:14px; min-height:40px;
+}
+.btn-back{
+  display:inline-flex; align-items:center; gap:5px;
+  background:none; border:1px solid var(--line); border-radius:10px;
+  color:var(--ink2); font-size:13px; font-weight:700;
+  padding:8px 12px; min-height:40px;
+  transition:background .12s ease, border-color .12s ease;
+}
+@media (hover: hover){
+  .btn-back:hover{background:var(--surface2); border-color:var(--muted)}
+}
+.btn-back.hidden{visibility:hidden; pointer-events:none}
+.quiz-hint{font-size:11.5px; color:var(--muted); margin:0; text-align:right}
 
-/* result */
+/* Analyzing */
+.analyzing-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:44px 22px 40px; margin-top:20px; text-align:center;
+}
+.spinner{
+  width:52px; height:52px; margin:0 auto 20px; border-radius:50%;
+  border:4px solid var(--line); border-top-color:var(--teal); border-right-color:var(--accent);
+  animation:spin .85s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .spinner{animation:none} }
+.analyzing-title{font-size:18px; font-weight:900; margin:0 0 8px}
+.analyzing-sub{font-size:13.5px; color:var(--muted); margin:0; min-height:1.7em}
+.analyzing-bar{
+  height:6px; background:var(--line); border-radius:999px; overflow:hidden;
+  max-width:240px; margin:20px auto 0;
+}
+.analyzing-bar-fill{
+  height:100%; width:0%; background:linear-gradient(90deg, var(--teal), var(--accent));
+  border-radius:999px; transition:width 1s cubic-bezier(.22,1,.36,1);
+}
+
+/* Result Hero */
 .result-hero{
-  background:var(--teal-dark); color:#fff; border-radius:var(--radius);
+  background:linear-gradient(155deg, #1f2937 0%, #065f46 100%);
+  color:#fff; border-radius:var(--radius);
   padding:28px 22px 24px; margin-top:16px; text-align:center;
   box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
 }
-@media (prefers-color-scheme: dark){ .result-hero{background:#134e4a} }
-.result-hero .r-label{font-size:13px; letter-spacing:.14em; font-weight:700; opacity:.85}
+.result-hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.result-hero > *{position:relative; z-index:1}
+.result-hero .r-label{font-size:12px; letter-spacing:.14em; font-weight:700; opacity:.85}
+.result-emblem{
+  width:64px; height:64px; margin:12px auto 0; border-radius:18px;
+  background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.28);
+  display:grid; place-items:center;
+}
+.result-emblem svg{width:34px; height:34px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .result-code{
-  display:inline-block; margin-top:14px; font-size:13px; font-weight:900; letter-spacing:.22em;
+  display:inline-block; margin-top:12px; font-size:13px; font-weight:900; letter-spacing:.22em;
   border:1.5px solid rgba(255,255,255,.55); border-radius:999px; padding:4px 16px 4px 19px;
+  background:rgba(255,255,255,.10);
 }
-.result-name{font-size:32px; font-weight:900; line-height:1.3; margin:12px 0 4px}
-.result-axes-line{font-size:13.5px; opacity:.9; font-weight:600}
+.result-name{font-size:28px; font-weight:900; line-height:1.3; margin:10px 0 4px}
+.result-sub{display:block; font-size:16px; font-weight:700; opacity:.92; margin-top:2px}
+.result-axes-line{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:700; margin-top:10px;
+}
+.axis-chip{
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26);
+  border-radius:999px; padding:3px 10px; white-space:nowrap; color:#fff;
+}
+.axis-chip b{font-weight:900; color:#6ee7b7}
+.axis-chip.amber b{color:#fcd34d}
+.axis-x{opacity:.75; font-weight:800}
+.result-catch{
+  margin:14px auto 0; max-width:440px;
+  font-size:13.5px; font-weight:700; line-height:1.6;
+  background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.16);
+  border-radius:12px; padding:10px 14px; color:#f7fafc;
+}
+
+/* Result Cards */
 .result-card{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
   box-shadow:var(--shadow); padding:22px 20px; margin-top:14px;
 }
-.result-card h2{font-size:14px; margin:0 0 14px; font-weight:800; letter-spacing:.03em}
-.result-oneliner{font-size:16px; font-weight:700; line-height:1.75; margin:0}
-.axis-row{margin-top:18px}
+.sec-kicker{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:800; letter-spacing:.08em;
+  color:var(--teal-text); background:var(--surface2);
+  padding:3px 10px; border-radius:999px; margin-bottom:8px;
+}
+.sec-kicker.amber{color:var(--accent-text); background:var(--accent-soft)}
+.result-card h2{font-size:16px; margin:0 0 12px; font-weight:900; letter-spacing:.01em; line-height:1.4}
+.result-oneliner{font-size:15px; font-weight:800; line-height:1.7; margin:0; color:var(--ink)}
+.result-overview{font-size:14px; color:var(--ink2); line-height:1.8; margin:10px 0 0}
+
+/* 2 Axes */
+.axes-block{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line)}
+.axes-block-head{
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px;
+  margin-bottom:10px;
+}
+.axes-block-title{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.06em; margin:0}
+.axes-block-sub{font-size:11px; color:var(--muted); font-weight:600}
+.axis-row{margin-top:16px}
 .axis-row:first-of-type{margin-top:4px}
 .axis-labels{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
 .axis-pole{font-size:13px; font-weight:700; color:var(--muted)}
-.axis-pole.dominant{color:var(--ink); font-size:14.5px}
-.axis-pole .pct{color:var(--teal); font-weight:900; font-size:17px; margin-left:4px}
+.axis-pole.dominant{color:var(--ink); font-size:14px}
+.axis-pole .pole-en{font-size:11px; font-weight:600; opacity:.78; margin-left:2px}
+.axis-pole .pct{color:var(--teal); font-weight:900; font-size:16.5px; margin-left:4px}
 .axis-name{font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.08em; text-align:center; margin-bottom:5px}
 .axis-bar{height:12px; border-radius:999px; background:var(--line); position:relative; overflow:hidden; display:flex}
-.axis-bar .seg-left{background:var(--teal); height:100%}
-.axis-bar .seg-right{background:var(--teal-mid); opacity:.38; height:100%; flex:1}
+.axis-bar .seg-left{height:100%; transition:width .55s cubic-bezier(.22,1,.36,1)}
+.axis-bar .seg-right{height:100%; flex:1}
+.axis-bar.dom-left .seg-left{background:var(--teal); opacity:1}
+.axis-bar.dom-left .seg-right{background:var(--teal-mid); opacity:.25}
+.axis-bar.dom-right .seg-left{background:var(--teal-mid); opacity:.25}
+.axis-bar.dom-right .seg-right{background:var(--teal); opacity:1}
+@media (prefers-reduced-motion: reduce){ .axis-bar .seg-left{transition:none} }
 .axis-mid{position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--surface); opacity:.9}
 
-/* distribution card (auto-shown when totalCount >= MIN_DISPLAY_COUNT) */
+/* 4 Trait Meters */
+.traits-block{
+  margin-top:20px; padding-top:18px; border-top:1px dashed var(--line);
+}
+.traits-title{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.06em; margin:0 0 12px}
+.traits-grid{display:grid; gap:11px}
+.traits-note{
+  margin:12px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.65;
+  background:var(--surface2); border-radius:10px; padding:10px 12px;
+}
+.trait-item{display:grid; gap:4px}
+.trait-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700}
+.trait-meta .t-val{color:var(--teal-text); font-weight:900; font-size:13.5px}
+.trait-track{height:8px; border-radius:999px; background:var(--surface2); overflow:hidden}
+.trait-fill{
+  height:100%; width:0%; border-radius:999px;
+  background:linear-gradient(90deg, var(--teal), var(--teal-mid));
+  transition:width .65s cubic-bezier(.22,1,.36,1);
+}
+.trait-fill.amber{background:linear-gradient(90deg, var(--accent), #fbbf24)}
+@media (prefers-reduced-motion: reduce){ .trait-fill{transition:none} }
+
+/* 全体タイプ分布カード（累計50件以上で自動表示） */
 .dist-card{display:none}
 .dist-card.show{display:block; animation:fadeIn .3s ease both}
 .dist-head{
-  display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:12px;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 8px;
+  margin-bottom:12px;
 }
-.dist-head h2{margin:0; font-size:14px; font-weight:800}
-.dist-total{font-size:12px; color:var(--muted); font-weight:700}
-.dist-list{display:grid; gap:11px}
+.dist-head h2{margin:0}
+.dist-total{font-size:12px; color:var(--muted); font-weight:700; white-space:nowrap}
+.dist-list{display:grid; gap:10px}
 .dist-item{
-  padding:10px 12px; border-radius:12px; background:var(--surface2);
-  border:1.5px solid transparent;
+  padding:11px 13px; border-radius:12px; background:var(--surface2);
+  border:1.5px solid var(--line);
 }
 .dist-item.is-mine{
   border-color:var(--teal); background:var(--teal-light);
 }
 .dist-row-top{
-  display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; font-weight:700;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  font-size:13px; font-weight:700; color:var(--ink);
 }
-.dist-type-label{display:flex; align-items:center; gap:6px}
+.dist-type-label{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; min-width:0}
+.dist-type-code{font-size:11.5px; font-weight:900; letter-spacing:.06em; color:var(--teal-text)}
 .dist-badge{
   font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px;
-  background:var(--teal); color:#fff;
+  background:var(--btn-primary-bg); color:#fff; white-space:nowrap;
 }
-.dist-pct{font-size:15px; font-weight:900; color:var(--teal-dark)}
+.dist-pct{font-size:14.5px; font-weight:900; color:var(--teal-text); white-space:nowrap; flex:none}
 .dist-track{
-  height:8px; border-radius:999px; background:var(--line); overflow:hidden; margin-top:6px;
+  height:8px; border-radius:999px; background:var(--line); overflow:hidden; margin-top:7px;
+}
+.dist-item.is-mine .dist-track{background:rgba(5,150,105,.18)}
+@media (prefers-color-scheme: dark){
+  .dist-item.is-mine .dist-track{background:rgba(0,0,0,.28)}
 }
 .dist-fill{
-  height:100%; border-radius:999px; background:var(--teal-mid); transition:width .4s ease; width:0%;
+  height:100%; border-radius:999px; width:0%;
+  background:linear-gradient(90deg, var(--teal), var(--teal-mid)); opacity:.55;
+  transition:width .55s cubic-bezier(.22,1,.36,1);
 }
-.dist-item.is-mine .dist-fill{background:var(--teal)}
+.dist-item.is-mine .dist-fill{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .dist-card.show{animation:none}
+  .dist-fill{transition:none}
+}
 
-.locked{position:relative; overflow:hidden}
-.locked-list{list-style:none; margin:0; padding:0; display:grid; gap:0}
-.locked-list li{
-  display:flex; align-items:center; gap:10px; padding:13px 2px;
-  border-bottom:1px dashed var(--line); font-size:15px; font-weight:700;
+/* Aruaru / Strengths / Pitfalls */
+.aruaru-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.aruaru-list li{
+  background:var(--surface2); border-radius:12px; padding:12px 14px;
+  font-size:14px; font-weight:600; color:var(--ink); line-height:1.65;
+  display:flex; gap:10px; align-items:flex-start;
 }
-.locked-list li:last-child{border-bottom:none}
-.lock-ico{
-  width:30px;height:30px;border-radius:9px; background:var(--surface2);
-  display:grid; place-items:center; flex:none; font-size:14px;
+.aruaru-num{
+  width:22px; height:22px; border-radius:7px; background:var(--accent-soft); color:var(--accent-text);
+  display:grid; place-items:center; font-size:12px; font-weight:900; flex:none; margin-top:2px;
 }
-.locked-blur{margin-left:auto; display:flex; gap:5px; flex:none}
-.locked-blur i{display:block; height:9px; border-radius:99px; background:var(--line)}
-.locked-note{font-size:12.5px; color:var(--muted); margin:12px 0 0}
+
+.sw-grid{display:grid; gap:12px; margin-top:16px}
+.sw-box{
+  border:1px solid var(--line); border-radius:14px; padding:14px 15px;
+  background:var(--surface);
+}
+.sw-box.strength{border-left:4px solid var(--teal)}
+.sw-box.weakness{border-left:4px solid var(--accent)}
+.sw-box h3{font-size:13.5px; font-weight:900; margin:0 0 8px; display:flex; align-items:center; gap:6px}
+.sw-box.strength h3{color:var(--teal-text)}
+.sw-box.weakness h3{color:var(--accent-text)}
+.bullet-list{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+.bullet-list li{
+  font-size:13.5px; color:var(--ink2); line-height:1.65;
+  padding-left:14px; position:relative;
+}
+.bullet-list li::before{
+  content:"•"; position:absolute; left:0; top:0; font-weight:900; color:var(--teal);
+}
+.sw-box.weakness .bullet-list li::before{color:var(--accent)}
+
+/* Compatibility & Communication */
+.compat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px}
+.compat-box{
+  background:var(--surface2); border-radius:14px; padding:13px 13px;
+  border:1px solid var(--line);
+}
+.compat-label{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--teal-text)}
+.compat-box.caution .compat-label{color:var(--accent-text)}
+.compat-target{font-size:14.5px; font-weight:900; margin:4px 0 2px; color:var(--ink); line-height:1.35}
+.compat-axis{
+  display:inline-block; font-size:11px; font-weight:700; color:var(--teal-text);
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:1px 7px; margin:2px 0 6px;
+}
+.compat-box.caution .compat-axis{color:var(--accent-text)}
+.compat-desc{font-size:12.5px; color:var(--ink2); line-height:1.55; margin:0}
+.comm-tip{
+  background:var(--surface2); border-radius:14px; padding:14px 15px;
+  border-left:4px solid var(--teal);
+}
+.comm-tip-title{font-size:12.5px; font-weight:900; color:var(--teal-text); margin:0 0 5px}
+.comm-tip p{font-size:13.5px; color:var(--ink); line-height:1.7; margin:0}
+
+/* First Step Actions */
+.action-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.action-list li{
+  background:var(--surface2); border-radius:14px; padding:13px 14px;
+  display:flex; gap:11px; align-items:flex-start;
+}
+.action-step{
+  font-size:11px; font-weight:900; color:#fff; background:var(--btn-primary-bg);
+  border-radius:8px; padding:3px 8px; flex:none; margin-top:2px; letter-spacing:.04em;
+}
+.action-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.action-title{font-size:14px; font-weight:800; color:var(--ink); line-height:1.45}
+.action-meta{
+  display:inline-flex; align-items:center;
+  font-size:11px; font-weight:800; color:var(--accent-text);
+  background:var(--accent-soft); border-radius:999px; padding:2px 8px; white-space:nowrap;
+}
+.action-desc{font-size:13px; color:var(--ink2); line-height:1.65; margin-top:4px}
+
+/* SNS Share Card */
+.share-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px; margin-top:14px; text-align:center;
+}
+.share-card h2{font-size:15px; font-weight:900; margin:0 0 6px}
+.share-card p{font-size:13px; color:var(--ink2); margin:0 0 14px; line-height:1.6}
+.share-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.btn-share{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:48px; border-radius:12px; padding:11px 12px;
+  font-size:13.5px; font-weight:800; text-decoration:none; border:none;
+  transition:transform .12s ease, opacity .15s ease, background .15s ease;
+}
+.btn-share:active{transform:scale(.985)}
+.btn-share-x{background:var(--x-bg); color:#fff}
+@media (hover: hover){ .btn-share-x:hover{background:var(--x-hover)} }
+.btn-share-line{background:var(--line-green); color:#fff}
+@media (hover: hover){ .btn-share-line:hover{background:var(--line-green-dark)} }
+.btn-share-copy{
+  grid-column:1 / -1;
+  background:var(--surface2); color:var(--ink); border:1.5px solid var(--line);
+}
+@media (hover: hover){ .btn-share-copy:hover{border-color:var(--teal); color:var(--teal-text)} }
+
+/* External Practical CTA Card */
+.cta-card{
+  background:var(--surface);
+  border:2px solid var(--teal);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px 20px 22px;
+  margin-top:16px;
+}
+.cta-lead{font-size:13.5px; color:var(--ink2); line-height:1.75; margin:0 0 16px}
+.cta-panel{
+  background:var(--surface2); border-radius:16px; padding:16px 15px;
+  border:1px solid var(--line);
+}
+.cta-panel + .cta-panel{margin-top:14px}
+.cta-panel-tag{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:800; letter-spacing:.05em;
+  padding:3px 9px; border-radius:999px; margin-bottom:8px;
+}
+.cta-panel-tag.line{background:rgba(6,199,85,.14); color:#059669}
+@media (prefers-color-scheme: dark){ .cta-panel-tag.line{color:#34d399} }
+.cta-panel-tag.note{background:var(--accent-soft); color:var(--accent-text)}
+.cta-panel h3{font-size:15px; font-weight:900; margin:0 0 8px; line-height:1.45}
+.cta-panel p{font-size:13px; color:var(--ink2); line-height:1.65; margin:0}
+.cta-perks{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px}
+.cta-perks li{
+  display:flex; gap:8px; align-items:flex-start;
+  font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.5;
+}
+.perk-check{
+  width:19px; height:19px; border-radius:50%; background:var(--btn-primary-bg); color:#fff;
+  display:grid; place-items:center; font-size:11px; font-weight:900; flex:none; margin-top:2px;
+}
+
 .btn-line{
   display:flex; align-items:center; justify-content:center; gap:10px;
-  width:100%; border:none; border-radius:14px;
-  background:var(--line-green); color:#fff;
-  font-size:16.5px; font-weight:800; padding:16px 18px; margin-top:18px;
+  width:100%; min-height:56px; border:none; border-radius:14px;
+  background:var(--line-green); color:#fff; text-decoration:none;
+  font-size:14.5px; font-weight:800; line-height:1.4; text-align:center;
+  padding:14px 16px; margin-top:14px;
   box-shadow:0 8px 20px rgba(6,199,85,.25);
-  text-decoration:none;
+  transition:transform .12s ease, background .15s ease;
 }
 .btn-line:active{transform:scale(.985)}
-.btn-line:hover{background:var(--line-green-dark)}
+@media (hover: hover){
+  .btn-line:hover{background:var(--line-green-dark)}
+}
 .line-mark{
   width:26px;height:26px;border-radius:50%; background:#fff; color:var(--line-green);
-  display:grid; place-items:center; font-size:11px; font-weight:900; flex:none; letter-spacing:-.02em;
+  display:grid; place-items:center; font-size:10.5px; font-weight:900; flex:none; letter-spacing:-.02em;
 }
+
+.btn-note{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:54px; border:none; border-radius:14px;
+  background:var(--accent); color:#fff; text-decoration:none;
+  font-size:14.5px; font-weight:800; line-height:1.4; text-align:center;
+  padding:14px 16px; margin-top:14px;
+  box-shadow:0 8px 20px rgba(217,119,6,.22);
+  transition:transform .12s ease, background .15s ease;
+}
+.btn-note:active{transform:scale(.985)}
+@media (hover: hover){
+  .btn-note:hover{background:var(--accent-hover)}
+}
+
 .code-box{
-  display:flex; align-items:center; gap:10px; margin-top:14px;
-  background:var(--surface2); border-radius:12px; padding:12px 14px;
+  display:flex; align-items:center; gap:10px; margin-top:12px;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:11px 13px;
+  transition:border-color .2s ease, background .2s ease;
 }
-.code-box .cb-label{font-size:12px; font-weight:700; color:var(--ink2)}
-.code-box .cb-code{font-size:22px; font-weight:900; letter-spacing:.18em; color:var(--teal-dark)}
+.code-box.copied{border-color:var(--teal); background:var(--teal-light)}
+.code-box .cb-label{font-size:11.5px; font-weight:700; color:var(--ink2)}
+.code-box .cb-code{font-size:22px; font-weight:900; letter-spacing:.18em; color:var(--teal-text); line-height:1.2}
+.code-box .cb-meaning{font-size:11px; font-weight:600; color:var(--muted); margin-top:2px}
 .btn-copy{
-  margin-left:auto; border:1.5px solid var(--teal); background:transparent; color:var(--teal-dark);
-  border-radius:10px; font-size:13px; font-weight:700; padding:8px 14px; min-height:40px; flex:none;
+  margin-left:auto; border:1.5px solid var(--teal); background:transparent; color:var(--teal-text);
+  border-radius:10px; font-size:12.5px; font-weight:800; padding:8px 12px; min-height:40px; flex:none;
+  transition:background .15s ease, color .15s ease;
 }
-.gate-note{font-size:13.5px; color:var(--ink2); line-height:1.75; margin:14px 2px 0}
-.gate-note b{color:var(--ink)}
+.btn-copy.copied{
+  background:var(--btn-primary-bg); border-color:var(--btn-primary-bg); color:#fff;
+}
+@media (hover: hover){
+  .btn-copy:not(.copied):hover{background:var(--teal-light)}
+}
+.line-steps{
+  list-style:none; margin:12px 0 0; padding:10px 12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  display:grid; gap:6px; font-size:12.5px; color:var(--ink2); line-height:1.55;
+}
+.line-steps li{display:flex; gap:8px; align-items:flex-start}
+.line-steps .ls-num{
+  width:20px; height:20px; border-radius:50%; background:var(--surface2); color:var(--teal-text);
+  display:grid; place-items:center; font-size:11px; font-weight:900; flex:none; margin-top:1px;
+}
+.line-steps b{color:var(--ink)}
+
 .btn-ghost{
   display:block; width:100%; background:none; border:none; color:var(--muted);
-  font-size:14px; font-weight:700; padding:14px; margin-top:10px; text-decoration:underline; text-underline-offset:3px;
+  font-size:13px; font-weight:600; padding:12px; margin-top:28px;
+  opacity:.82; text-decoration:underline; text-underline-offset:4px;
 }
-.footer-note{text-align:center; font-size:11.5px; color:var(--muted); margin-top:26px; line-height:1.7}
+.footer-note{
+  text-align:center; font-size:12px; color:var(--muted);
+  margin-top:26px; padding-top:20px; border-top:1px solid var(--line); line-height:1.8;
+}
+
 .toast{
-  position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(16px);
-  background:var(--ink); color:var(--bg); font-size:13.5px; font-weight:700;
-  padding:11px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:all .25s ease;
-  z-index:50; white-space:nowrap; box-shadow:0 10px 24px rgba(0,0,0,.25);
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom, 0px));
+  transform:translateX(-50%) translateY(16px);
+  background:var(--ink); color:var(--bg); font-size:13px; font-weight:700;
+  padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:all .25s ease;
+  z-index:50; max-width:calc(100vw - 32px); text-align:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
 }
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:420px){
+  .compat-grid{grid-template-columns:1fr}
+}
 @media (max-width:380px){
-  .hero h1{font-size:26px}
-  .result-name{font-size:27px}
-  .types-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:24px 18px 20px}
+  .hero h1{font-size:24px}
+  .quiz-card{padding:20px 15px 16px}
+  .quiz-q{font-size:16.5px}
+  .option-btn{font-size:14px; padding:13px 13px}
+  .result-name{font-size:24px}
+  .result-card, .cta-card{padding:20px 16px}
+  .type-chip{padding:11px 11px}
+  .type-chip .tname{font-size:13.5px}
+  .share-btns{grid-template-columns:1fr}
+}
+@media (max-width:340px){
+  .types-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -306,45 +711,84 @@ a{color:var(--teal-dark)}
 <div class="wrap">
 
   <div class="brand" aria-label="歯科AIラボ">
-    <div class="brand-mark">歯</div>
+    <div class="brand-mark"><img src="logo.jpg" alt="歯科AIラボ ロゴ" width="46" height="46" decoding="async" /></div>
     <div>
       <div class="brand-name">歯科AIラボ</div>
-      <div class="brand-sub">DENTAL AI LAB — ひとりAI部署</div>
+      <div class="brand-sub">DENTAL AI LAB — ZERO-ADMIN DR.</div>
     </div>
   </div>
 
   <!-- ============ LANDING ============ -->
   <section id="view-landing" class="view active">
     <div class="hero">
-      <span class="hero-badge">無料特典 第2号 ・ タイプ診断</span>
-      <h1>医院AI自動化<br><span class="hl">タイプ診断</span></h1>
-      <p class="hero-lead">あなたの医院は、AIで「どこから」自動化すべきか。</p>
-      <p class="hero-desc">12の質問に答えるだけで、院長のタイプと最初の一手が分かります。</p>
+      <span class="hero-badge">完全無料 ・ 所要約1分</span>
+      <h1>歯科医院AI自動化<br><span class="hl">タイプ診断</span></h1>
+      <p class="hero-lead">あなたの歯科医院は、AIで「どこから」自動化すべきか。</p>
+      <p class="hero-desc">12の質問に答えるだけで、院長のタイプ・現場あるある・相性・最初の一手までその場で公開します。</p>
       <ul class="hero-points">
-        <li><span class="check">✓</span><span>無料・たった1分</span></li>
-        <li><span class="check">✓</span><span>質問は12問、選ぶだけ</span></li>
-        <li><span class="check">✓</span><span>個人情報の入力は不要です</span></li>
+        <li><span class="check">✓</span><span>完全無料・所要約1分（12問選ぶだけ）</span></li>
+        <li><span class="check">✓</span><span>結果・現場あるある・最初の一手までその場で全公開</span></li>
+        <li><span class="check">✓</span><span>診断に個人情報の入力は不要（登録なしで結果が見られます）</span></li>
       </ul>
       <button class="btn-primary" id="btn-start" type="button">診断をはじめる <span aria-hidden="true">→</span></button>
-      <p class="hero-note">※ この診断は性格・適性の診断です。医療行為に関する診断ではありません。</p>
+      <p class="hero-note">※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
     </div>
 
     <div class="how">
       <h2>診断の進み方</h2>
       <ol>
         <li><span class="step-num">1</span><span><b>12の質問</b>に、直感で近いものをタップして答えます</span></li>
-        <li><span class="step-num">2</span><span>2つの軸（<b>主導権</b> × <b>目的</b>）から、あなたの<b>タイプ</b>が分かります</span></li>
-        <li><span class="step-num">3</span><span>詳しい結果と「最初の一手」は、<b>LINE</b>でお届けします</span></li>
+        <li><span class="step-num">2</span><span><b>登録なしで結果全公開</b>：2つの軸（<b>主導権</b> × <b>目的</b>）から、タイプ・現場あるある・相性・最初の一手までその場で見られます</span></li>
+        <li><span class="step-num">3</span><span><b>希望者のみ（任意）</b>：診断後に、明日から使える<b>タイプ専用プロンプト（公式LINE無料配布）</b>や<b>実践ロードマップ（note）</b>も受け取れます</span></li>
       </ol>
     </div>
 
     <div class="types-preview">
-      <h2>4つのタイプ</h2>
+      <h2>4つのタイプと診断コードの見方</h2>
+      <div class="code-legend">
+        <div class="code-legend-title">診断コード（英字2文字）は2つの軸の頭文字です</div>
+        <div class="code-legend-row">
+          <span class="code-legend-axis">1文字目（主導権）：</span>
+          <span class="code-legend-item"><span class="code-pill">D</span><span>院長主導 <small>(Doctor)</small></span></span>
+          <span class="code-legend-sep">／</span>
+          <span class="code-legend-item"><span class="code-pill">T</span><span>チーム主導 <small>(Team)</small></span></span>
+        </div>
+        <div class="code-legend-row">
+          <span class="code-legend-axis">2文字目（目的）：</span>
+          <span class="code-legend-item"><span class="code-pill amber">E</span><span>効率化 <small>(Efficiency)</small></span></span>
+          <span class="code-legend-sep">／</span>
+          <span class="code-legend-item"><span class="code-pill amber">G</span><span>拡大 <small>(Growth)</small></span></span>
+        </div>
+      </div>
       <div class="types-grid">
-        <div class="type-chip"><div class="code">TYPE DE</div><div class="tname">時短設計士</div><div class="tdesc">院長主導 × 効率化</div></div>
-        <div class="type-chip"><div class="code">TYPE DG</div><div class="tname">発信プロデューサー</div><div class="tdesc">院長主導 × 拡大</div></div>
-        <div class="type-chip"><div class="code">TYPE TE</div><div class="tname">現場カイゼンリーダー</div><div class="tdesc">チーム主導 × 効率化</div></div>
-        <div class="type-chip"><div class="code">TYPE TG</div><div class="tname">ファンづくりマネージャー</div><div class="tdesc">チーム主導 × 拡大</div></div>
+        <div class="type-chip">
+          <div class="code">TYPE DE</div>
+          <div class="tname">アーキテクト</div>
+          <div class="tsub">（仕組み設計士）</div>
+          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>E:効率化</span></div>
+          <div class="timg">まず院長の事務・説明作業を時短したい</div>
+        </div>
+        <div class="type-chip">
+          <div class="code">TYPE DG</div>
+          <div class="tname">フロントマン</div>
+          <div class="tsub">（専門性拡張）</div>
+          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>G:拡大</span></div>
+          <div class="timg">院長の専門性を発信・集患へ広げたい</div>
+        </div>
+        <div class="type-chip">
+          <div class="code">TYPE TE</div>
+          <div class="tname">オーガナイザー</div>
+          <div class="tsub">（現場最適化）</div>
+          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>E:効率化</span></div>
+          <div class="timg">現場のマニュアル化・残業削減を進めたい</div>
+        </div>
+        <div class="type-chip">
+          <div class="code">TYPE TG</div>
+          <div class="tname">コミュニケーター</div>
+          <div class="tsub">（接点最大化）</div>
+          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>G:拡大</span></div>
+          <div class="timg">丁寧なフォローで医院のファンを増やしたい</div>
+        </div>
       </div>
     </div>
   </section>
@@ -359,46 +803,78 @@ a{color:var(--teal-dark)}
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
     <div class="quiz-card">
-      <span class="axis-tag" id="axis-tag">軸：主導権</span>
+      <span class="axis-tag" id="axis-tag">軸1：主導権</span>
       <p class="quiz-q" id="quiz-q"></p>
       <div class="options" id="options"></div>
-      <p class="quiz-hint">タップすると次の質問に進みます。正解・不正解はありません。</p>
+      <div class="quiz-footer">
+        <button class="btn-back hidden" id="btn-back" type="button">← 前の質問</button>
+        <p class="quiz-hint">タップで次へ進みます</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ RESULT ============ -->
+  <!-- ============ ANALYZING ============ -->
+  <section id="view-analyzing" class="view" aria-live="polite">
+    <div class="analyzing-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="analyzing-title">診断結果を分析しています…</p>
+      <p class="analyzing-sub" id="analyzing-sub">主導権と目的のバランスを集計中…</p>
+      <div class="analyzing-bar"><div class="analyzing-bar-fill" id="analyzing-bar-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT（100%無料・全公開） ============ -->
   <section id="view-result" class="view">
     <div class="result-hero">
-      <div class="r-label">あなたのタイプは</div>
+      <div class="r-label">あなたのAI自動化タイプ</div>
+      <div class="result-emblem" id="r-emblem" aria-hidden="true"></div>
       <div class="result-code" id="r-code">DE</div>
-      <div class="result-name" id="r-name">時短設計士</div>
-      <div class="result-axes-line" id="r-axes-line">院長主導 × 効率化</div>
+      <div class="result-name" id="r-name">アーキテクト<span class="result-sub">（仕組み設計士）</span></div>
+      <div class="result-axes-line" id="r-axes-line"></div>
+      <p class="result-catch" id="r-catch"></p>
     </div>
 
+    <!-- 1. 基本特性＆スコア可視化 -->
     <div class="result-card">
+      <span class="sec-kicker">01 / 基本特性 ＆ バランス分析</span>
+      <h2>あなたのタイプの本質</h2>
       <p class="result-oneliner" id="r-oneliner"></p>
+      <p class="result-overview" id="r-overview"></p>
 
-      <div class="axis-row">
-        <div class="axis-name">軸1 ― 主導権（誰が自動化を回すか）</div>
-        <div class="axis-labels">
-          <span class="axis-pole" id="pole-d">院長主導</span>
-          <span class="axis-pole" id="pole-t">チーム主導</span>
+      <div class="axes-block">
+        <div class="axes-block-head">
+          <p class="axes-block-title">あなたの回答傾向（12問の集計スコア）</p>
+          <span class="axes-block-sub">％は回答の偏り度合い</span>
         </div>
-        <div class="axis-bar" style="margin-top:7px"><div class="seg-left" id="bar1-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
+        <div class="axis-row">
+          <div class="axis-name">軸1 ― 主導権（誰が自動化を回すか）</div>
+          <div class="axis-labels">
+            <span class="axis-pole" id="pole-d">D：院長主導</span>
+            <span class="axis-pole" id="pole-t">T：チーム主導</span>
+          </div>
+          <div class="axis-bar dom-left" id="bar1" style="margin-top:7px"><div class="seg-left" id="bar1-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
+        </div>
+
+        <div class="axis-row">
+          <div class="axis-name">軸2 ― 目的（何のために自動化するか）</div>
+          <div class="axis-labels">
+            <span class="axis-pole" id="pole-e">E：効率化</span>
+            <span class="axis-pole" id="pole-g">G：拡大</span>
+          </div>
+          <div class="axis-bar dom-left" id="bar2" style="margin-top:7px"><div class="seg-left" id="bar2-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
+        </div>
       </div>
 
-      <div class="axis-row">
-        <div class="axis-name">軸2 ― 目的（何のために自動化するか）</div>
-        <div class="axis-labels">
-          <span class="axis-pole" id="pole-e">効率化</span>
-          <span class="axis-pole" id="pole-g">拡大</span>
-        </div>
-        <div class="axis-bar" style="margin-top:7px"><div class="seg-left" id="bar2-left"></div><div class="seg-right"></div><div class="axis-mid"></div></div>
+      <div class="traits-block">
+        <p class="traits-title">このタイプの傾向バランス（タイプ基準値）</p>
+        <div class="traits-grid" id="r-traits"></div>
+        <p class="traits-note" id="r-traits-note"></p>
       </div>
     </div>
 
-    <!-- 母数が MIN_DISPLAY_COUNT に達した時点で自動表示される全体タイプ分布 -->
+    <!-- 累計50件以上で自動表示される全体タイプ分布 -->
     <div class="result-card dist-card" id="dist-card" aria-live="polite">
+      <span class="sec-kicker">DATA / 全体傾向</span>
       <div class="dist-head">
         <h2>受診した歯科医師のタイプ分布</h2>
         <span class="dist-total" id="dist-total"></span>
@@ -406,36 +882,116 @@ a{color:var(--teal-dark)}
       <div class="dist-list" id="dist-list"></div>
     </div>
 
-    <div class="result-card locked">
-      <h2>詳しい結果は LINE でお届けします</h2>
-      <ul class="locked-list">
-        <li><span class="lock-ico" aria-hidden="true">🔒</span>あなたのタイプの特徴<span class="locked-blur" aria-hidden="true"><i style="width:52px"></i><i style="width:30px"></i></span></li>
-        <li><span class="lock-ico" aria-hidden="true">🔒</span>強み<span class="locked-blur" aria-hidden="true"><i style="width:40px"></i><i style="width:44px"></i></span></li>
-        <li><span class="lock-ico" aria-hidden="true">🔒</span>つまずきやすい点<span class="locked-blur" aria-hidden="true"><i style="width:58px"></i><i style="width:24px"></i></span></li>
-        <li><span class="lock-ico" aria-hidden="true">🔒</span>まず自動化すべき業務（最初の一手）<span class="locked-blur" aria-hidden="true"><i style="width:34px"></i><i style="width:48px"></i></span></li>
-        <li><span class="lock-ico" aria-hidden="true">🔒</span>次のステップ<span class="locked-blur" aria-hidden="true"><i style="width:46px"></i><i style="width:36px"></i></span></li>
-      </ul>
-      <p class="locked-note">タイプごとに内容が変わります。あなたのタイプ専用の詳しい結果をご用意しています。</p>
+    <!-- 2. 歯科医院の現場あるある＆強み・弱み -->
+    <div class="result-card">
+      <span class="sec-kicker amber">02 / 現場あるある ＆ 強み・弱み</span>
+      <h2>歯科医院の現場でやりがちな「あるある」</h2>
+      <ul class="aruaru-list" id="r-aruaru"></ul>
 
-      <a class="btn-line" id="btn-line" href="https://lin.ee/V6VFXiw" target="_blank" rel="noopener noreferrer">
-        <span class="line-mark">LINE</span>LINEで詳しい結果を受け取る
-      </a>
-
-      <div class="code-box">
-        <div>
-          <div class="cb-label">あなたの診断コード</div>
-          <div class="cb-code" id="cb-code">DE</div>
+      <div class="sw-grid">
+        <div class="sw-box strength">
+          <h3>このタイプの強み</h3>
+          <ul class="bullet-list" id="r-strengths"></ul>
         </div>
-        <button class="btn-copy" id="btn-copy" type="button">コードをコピー</button>
+        <div class="sw-box weakness">
+          <h3>つまずきやすい点（注意点）</h3>
+          <ul class="bullet-list" id="r-weaknesses"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 院長・スタッフ間の相性＆コミュニケーションのコツ -->
+    <div class="result-card">
+      <span class="sec-kicker">03 / 院内チーム相性 ＆ コツ</span>
+      <h2>院長・スタッフ間の相性と進め方</h2>
+      <div class="compat-grid">
+        <div class="compat-box">
+          <div class="compat-label">相性抜群のパートナー</div>
+          <div class="compat-target" id="r-best-match"></div>
+          <span class="compat-axis" id="r-best-axis"></span>
+          <p class="compat-desc" id="r-best-desc"></p>
+        </div>
+        <div class="compat-box caution">
+          <div class="compat-label">すれ違いに注意したい相手</div>
+          <div class="compat-target" id="r-caution-match"></div>
+          <span class="compat-axis" id="r-caution-axis"></span>
+          <p class="compat-desc" id="r-caution-desc"></p>
+        </div>
+      </div>
+      <div class="comm-tip">
+        <div class="comm-tip-title">院内でAI導入を進めるコミュニケーションのコツ</div>
+        <p id="r-comm-tip"></p>
+      </div>
+    </div>
+
+    <!-- 4. まず最初に手をつけるべき業務効率化の方向性 -->
+    <div class="result-card">
+      <span class="sec-kicker amber">04 / 最初の一手</span>
+      <h2>まず手をつけるべき業務自動化の方向性</h2>
+      <ol class="action-list" id="r-actions"></ol>
+    </div>
+
+    <!-- 5. SNS・院内シェア -->
+    <div class="share-card">
+      <h2>診断結果をシェア・院内で比べてみる</h2>
+      <p>スタッフや歯科医師仲間とタイプを比べると、「なぜ意見が分かれるのか」「誰に何を任せるべきか」が盛り上がります。</p>
+      <div class="share-btns">
+        <a class="btn-share btn-share-x" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer">X で結果をシェア</a>
+        <a class="btn-share btn-share-line" id="btn-share-line" href="#" target="_blank" rel="noopener noreferrer">LINE で仲間に送る</a>
+        <button class="btn-share btn-share-copy" id="btn-share-copy" type="button">結果テキストとURLをコピー</button>
+      </div>
+    </div>
+
+    <!-- 6. 外部実務データ・実践パッケージ導線（LINE & note） -->
+    <div class="cta-card">
+      <span class="sec-kicker">NEXT ACTION / 明日から現場で使える道具</span>
+      <h2>「方向性」を「明日の時短」に変える実務テンプレート</h2>
+      <p class="cta-lead">自分のタイプと最初の一手が分かった今、ゼロから試行錯誤する必要はありません。歯科医院の現場でそのままコピペして使える実務プロンプトと自動化手順をご用意しています。</p>
+
+      <!-- 導線1：公式LINE -->
+      <div class="cta-panel">
+        <span class="cta-panel-tag line">無料配布 ・ 公式LINE（@205otarx）</span>
+        <h3>タイプ専用のAIプロンプト＆院内自動化テンプレート</h3>
+        <ul class="cta-perks">
+          <li><span class="perk-check">✓</span><span id="cta-line-perk">あなたのタイプ専用・コピペで使えるAIプロンプト集</span></li>
+          <li><span class="perk-check">✓</span><span>院内業務の自動化テンプレート＆『ひとりAI部署構築ロードマップ』</span></li>
+        </ul>
+
+        <ol class="line-steps">
+          <li><span class="ls-num">1</span><span>下のボタンで診断コード「<b id="gate-code-step1">DE</b>」をコピー（LINEボタン押下でも自動コピー）</span></li>
+          <li><span class="ls-num">2</span><span>公式LINEを開き、トーク画面に「<b id="gate-code-example">DE</b>」の2文字だけ送信すると自動で届きます</span></li>
+        </ol>
+
+        <div class="code-box" id="code-box">
+          <div>
+            <div class="cb-label">LINE送信用 診断コード（2文字）</div>
+            <div class="cb-code" id="cb-code">DE</div>
+            <div class="cb-meaning" id="cb-meaning">D＝院長主導（Doctor） ／ E＝効率化（Efficiency）</div>
+          </div>
+          <button class="btn-copy" id="btn-copy" type="button">コードをコピー</button>
+        </div>
+
+        <a class="btn-line" id="btn-line" href="https://lin.ee/V6VFXiw" target="_blank" rel="noopener noreferrer">
+          <span class="line-mark">LINE</span>
+          <span>あなたのタイプ専用のAIプロンプト・院内自動化テンプレートをLINEで受け取る</span>
+        </a>
       </div>
 
-      <p class="gate-note">LINEを開いたら、診断結果のコード（例：<b id="gate-code-example">DE</b>）をそのまま送ってください。タイプ別の詳しい結果が自動で届きます。その後、無料ロードマップもお渡しします。</p>
+      <!-- 導線2：note実践パッケージ -->
+      <div class="cta-panel">
+        <span class="cta-panel-tag note">実践パッケージ ・ note</span>
+        <h3>1日15分で回す『ひとりAI部署』構築ロードマップ</h3>
+        <p>医院の業務棚卸しから、患者個人情報を守る安全なAI運用ルール、プロンプト設計、現場定着までの具体手順を体系的にまとめています。</p>
+        <a class="btn-note" id="btn-note" href="https://note.com/zero_admin_dr/n/n07f09339ae48" target="_blank" rel="noopener noreferrer">
+          <span>タイプ別の具体的な業務自動化ロードマップを見る（note） →</span>
+        </a>
+      </div>
     </div>
 
     <button class="btn-ghost" id="btn-restart" type="button">もう一度診断する</button>
   </section>
 
-  <p class="footer-note">医院AI自動化タイプ診断｜歯科AIラボ<br>この診断は性格・適性の診断です。医療行為に関する診断ではありません。</p>
+  <p class="footer-note">歯科医院AI自動化タイプ診断｜歯科AIラボ<br>※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -444,9 +1000,11 @@ a{color:var(--teal-dark)}
 (function(){
   "use strict";
 
+  var APP_URL = "https://zero-admin-dr.github.io/dental-ai-diagnosis/";
   var GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwcirFO__FPVLtNg6jWGId04odWUZ4_dmAdis-3YKG-KpFqGp6-SRxhrAwXH6XcJbcb/exec";
   var MIN_DISPLAY_COUNT = 50;
 
+  // セッション単位の計測ID（sessionStorageが利用不可の場合もフォールバック）
   var sessionId = "";
   try {
     sessionId = sessionStorage.getItem("dad_sid") || ("s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
@@ -459,6 +1017,7 @@ a{color:var(--teal-dark)}
     return GAS_ENDPOINT && GAS_ENDPOINT.indexOf("YOUR_DEPLOYMENT_ID") === -1;
   }
 
+  // GASへイベントログを送信（プリフライト回避のためtext/plainを使用）
   function trackEvent(eventName, extra){
     if (!isGasConfigured()) return Promise.resolve(null);
     var payload = Object.assign({
@@ -476,6 +1035,7 @@ a{color:var(--teal-dark)}
     .catch(function(){ return null; });
   }
 
+  // GASから全体タイプ分布を取得
   function fetchDistribution(){
     if (!isGasConfigured()) return Promise.resolve(null);
     return fetch(GAS_ENDPOINT, { method: "GET" })
@@ -483,98 +1043,299 @@ a{color:var(--teal-dark)}
       .catch(function(){ return null; });
   }
 
+  // axis: 1 = 主導権 (+ = D 院長主導 / - = T チーム主導), 2 = 目的 (+ = G 拡大 / - = E 効率化)
   var QUESTIONS = [
-    { axis:1, text:"新しいツールや機器を医院に入れるとき、最初にどう動くことが多いですか？", options:[
-      {t:"まず自分で触って、使えるかどうかを確かめる", s:2},
-      {t:"自分で概要をつかんでから、スタッフに試してもらう", s:1},
-      {t:"スタッフの意見を聞いてから決める", s:-1},
-      {t:"現場が使いやすいものを、現場に選んでもらう", s:-2}
+    { axis:1, text:"AIツールなど新しい仕組みを取り入れるとき、理想に近い進め方は？", options:[
+      {t:"まず自分が使い倒し、手応えを掴んでから院内へ展開する", s:2},
+      {t:"自分が大枠と使い方を決め、スタッフに試してもらう", s:1},
+      {t:"スタッフの意見や悩みを聞きながら、一緒に使い方を決める", s:-1},
+      {t:"現場で使うスタッフ主導で選んでもらい、運用も任せる", s:-2}
     ]},
-    { axis:2, text:"AIにいちばん期待していることは？", options:[
-      {t:"集患や売上の伸びにつなげたい", s:2},
-      {t:"新しい取り組みに挑戦する余力を作りたい", s:1},
-      {t:"空いた時間で、診療そのものに集中したい", s:-1},
-      {t:"とにかく事務作業と残業を減らしたい", s:-2}
+    { axis:2, text:"いま「AIに1つだけ業務を任せられる」としたら、どれを選びますか？", options:[
+      {t:"新患や自費相談を増やすための情報発信・Web記事づくり", s:2},
+      {t:"患者さんの納得感を高める、わかりやすい治療説明資料づくり", s:1},
+      {t:"診療後の事務作業や、院内文書のひな形づくり", s:-1},
+      {t:"残業や日々の負担を減らすための、定型業務の自動化", s:-2}
     ]},
-    { axis:1, text:"業務マニュアルやルールを作るときの進め方は？", options:[
-      {t:"スタッフに任せて、自分は完成版の確認だけ", s:-2},
-      {t:"スタッフ主導で作り、要所だけ自分が口を出す", s:-1},
-      {t:"たたき台は自分が作り、仕上げをスタッフと詰める", s:1},
-      {t:"内容は自分で決めて、文書化まで自分でやる", s:2}
+    { axis:1, text:"受付や診療補助のマニュアル・チェックリストを整えるなら？", options:[
+      {t:"基準をぶらさないため、構成から文章化まで自分で作り切る", s:2},
+      {t:"たたき台を自分が作り、現場の声を聞いてブラッシュアップする", s:1},
+      {t:"スタッフに原案を作ってもらい、要所だけ自分が確認・調整する", s:-1},
+      {t:"現場が一番動きやすい形に、スタッフ同士で作り上げてもらう", s:-2}
     ]},
-    { axis:2, text:"もし週に3時間の余裕が生まれたら、何に使いたいですか？", options:[
-      {t:"休む。家族との時間や体力の回復に", s:-2},
-      {t:"院内の仕組みを整える時間に", s:-1},
-      {t:"学会や勉強、技術の習得に", s:1},
-      {t:"発信や新しい企画など、医院を広げる活動に", s:2}
+    { axis:2, text:"仕組み化で「毎週3時間の余白」ができたら、まず何に充てたいですか？", options:[
+      {t:"集患企画やSNS・YouTubeなど、医院を広める発信", s:2},
+      {t:"自費カウンセリング設計や、新しい診療メニューの構想", s:1},
+      {t:"診療の質を上げるための準備や、院内オペレーションの整理", s:-1},
+      {t:"心身を休め、家族や自分の時間・勉強の余裕を取り戻す", s:-2}
     ]},
-    { axis:1, text:"新しい取り組みを始めるとき、決め方はどちらに近いですか？", options:[
-      {t:"方向性は自分が決めて、早く動く", s:2},
-      {t:"自分が案を出し、反応を見て調整する", s:1},
-      {t:"スタッフと話し合って、納得感を大事にする", s:-1},
-      {t:"現場の合意が取れてから進める", s:-2}
+    { axis:1, text:"患者さん向けの一般的な治療説明シートや案内文を新しく作るときは？", options:[
+      {t:"院長の考えをそのまま届けるため、自分で一から作成する", s:2},
+      {t:"構成と専門内容は自分が書き、見せ方や体裁をスタッフに整えてもらう", s:1},
+      {t:"患者さんから多い質問をスタッフに集めてもらい、一緒に作る", s:-1},
+      {t:"患者さんと接する時間が長いスタッフに企画から作成まで任せる", s:-2}
     ]},
-    { axis:2, text:"いまの医院で、いちばん重く感じている課題は？", options:[
-      {t:"予約枠に空きがあり、新患が足りない", s:2},
-      {t:"患者さんへの発信や認知が弱い", s:1},
-      {t:"書類・記録まわりの作業が多い", s:-1},
-      {t:"人手不足と残業が常態化している", s:-2}
+    { axis:2, text:"医院のこれからを考えるとき、いちばん解決したいテーマに近いのは？", options:[
+      {t:"地域での認知を広げ、選ばれる医院ブランドを確立すること", s:2},
+      {t:"患者さんとの信頼を深め、紹介や予防メンテナンスを増やすこと", s:1},
+      {t:"診療以外の雑務・書類・段取りに追われる状態から抜け出すこと", s:-1},
+      {t:"少人数でも無理なく・残業少なく回る安定した体制を作ること", s:-2}
     ]},
-    { axis:1, text:"AIの勉強や情報収集は、主に誰がしていますか？", options:[
-      {t:"スタッフのほうが詳しく、自分は教えてもらう側", s:-2},
-      {t:"興味のあるスタッフがいて、その人に任せている", s:-1},
-      {t:"自分が学んで、院内に伝えることが多い", s:1},
-      {t:"情報収集も試行も、ほぼ自分ひとりでやっている", s:2}
+    { axis:1, text:"AI活用の最新情報やプロンプトの工夫は、誰が中心になるのが理想ですか？", options:[
+      {t:"まずは院長ひとりで「ひとりAI部署」のように検証・習得する", s:2},
+      {t:"院長が学んで使える形に落とし込み、院内へ共有していく", s:1},
+      {t:"関心のあるスタッフを1人見つけ、担当として育てていく", s:-1},
+      {t:"チーム全体で学び合い、現場発のアイデアをどんどん試す", s:-2}
     ]},
-    { axis:2, text:"医院のSNSや情報発信について、いまの気持ちは？", options:[
-      {t:"集患の柱に育てたい。本気で取り組みたい", s:2},
-      {t:"効率よく回せるなら、やってみたい", s:1},
-      {t:"大事だとは思うが、時間を割く余裕がない", s:-1},
-      {t:"正直、発信に時間をかけるくらいなら診療したい", s:-2}
+    { axis:2, text:"医院のHP・SNS・お役立ちコラムなどの情報発信について、今の本音は？", options:[
+      {t:"集患とファンづくりの柱にしたいので、積極的に強化したい", s:2},
+      {t:"AIで無理なく続けられる仕組みがあれば、ぜひ取り組みたい", s:1},
+      {t:"大切だとは思うが、まずは院内業務の余裕づくりが先決", s:-1},
+      {t:"発信は最低限に抑え、目の前の診療と業務効率化に集中したい", s:-2}
     ]},
-    { axis:1, text:"現場でトラブルや判断に迷う場面が起きたときは？", options:[
-      {t:"まず自分が状況を聞いて判断する", s:2},
-      {t:"報告を受けて、自分が最終判断する", s:1},
-      {t:"現場のリーダーに一次判断を任せている", s:-1},
-      {t:"マニュアルと現場の判断で回るようにしている", s:-2}
+    { axis:1, text:"院内でイレギュラー対応や運営上の判断に迷う場面が起きたときは？", options:[
+      {t:"状況はすべて自分が把握し、その場で即決するのが早い", s:2},
+      {t:"スタッフから要点の報告を受け、最終判断は自分が行う", s:1},
+      {t:"チーフやリーダーに一次判断を任せ、必要なときだけ相談を受ける", s:-1},
+      {t:"あらかじめ仕組みと裁量を整え、現場チームで完結できるようにする", s:-2}
     ]},
-    { axis:2, text:"新しい仕組みへの投資を判断するとき、重視するのは？", options:[
-      {t:"売上や新患数のインパクト", s:2},
-      {t:"長期的に医院の価値が上がるかどうか", s:1},
-      {t:"現場の負担がどれだけ減るか", s:-1},
-      {t:"コストと削減できる時間のバランス", s:-2}
+    { axis:2, text:"新しいITツールや仕組みを導入するか迷ったとき、決め手になるのは？", options:[
+      {t:"新患数や自費率など、医院の売上・成長へのインパクト", s:2},
+      {t:"患者満足度や医院の専門性が長期的に高まるかどうか", s:1},
+      {t:"日々の作業時間や、院長・スタッフの疲労がどれだけ減るか", s:-1},
+      {t:"導入コストを抑えつつ、確実に時短・省力化できるか", s:-2}
     ]},
-    { axis:1, text:"スタッフ教育や新しいやり方の定着は、どう進めることが多いですか？", options:[
-      {t:"チームで試しながら、現場に合う形にしていく", s:-2},
-      {t:"キーパーソンになるスタッフを育てて任せる", s:-1},
-      {t:"自分が手本を見せて、少しずつ広げる", s:1},
-      {t:"やり方を決めて、自分が直接教える", s:2}
+    { axis:1, text:"新しい業務フローを医院に定着させるとき、しっくりくる進め方は？", options:[
+      {t:"手順を明確に決めて、自分のペースと基準で一気に浸透させる", s:2},
+      {t:"自分が手本を見せて成功体験を作り、少しずつ広げていく", s:1},
+      {t:"中心となるスタッフと相談しながら、現場に馴染む形へ調整する", s:-1},
+      {t:"チームで試行錯誤しながら、スタッフが主体的に改善していく", s:-2}
     ]},
-    { axis:2, text:"5年後の医院の理想像に近いのは？", options:[
-      {t:"地域で「あの医院」と選ばれる存在になっている", s:2},
-      {t:"規模や認知を、もう一段広げている", s:1},
-      {t:"無理のないペースで、長く続けられる医院", s:-1},
-      {t:"少ない負担で、きっちり回っている医院", s:-2}
+    { axis:2, text:"3〜5年後、どんな医院になっていたら「大成功」と感じますか？", options:[
+      {t:"地域で真っ先に名前が挙がり、予約が絶えない医院", s:2},
+      {t:"医院の強みとファンが広がり、もう一段スケールしている医院", s:1},
+      {t:"事務や段取りのストレスがなく、診療に集中できている医院", s:-1},
+      {t:"少ない負担と短い労働時間で、利益とゆとりを両立している医院", s:-2}
     ]}
   ];
 
-  var TYPES = {
-    DE:{ name:"時短設計士", axesLine:"院長主導 × 効率化", oneliner:"自動化の起点は「院長自身の時間」。まず自分の作業を空けるのが最速ルートのタイプです。" },
-    DG:{ name:"発信プロデューサー", axesLine:"院長主導 × 拡大", oneliner:"院長自身が発信源になるタイプ。専門性を見える化する自動化が、集患に直結します。" },
-    TE:{ name:"現場カイゼンリーダー", axesLine:"チーム主導 × 効率化", oneliner:"現場の力を引き出すタイプ。定型業務をチームで自動化すると、医院全体が軽くなります。" },
-    TG:{ name:"ファンづくりマネージャー", axesLine:"チーム主導 × 拡大", oneliner:"患者さんとの関係づくりが得意なタイプ。接点の自動化で「選ばれる理由」を増やせます。" }
+  // 各タイプの象徴SVGパス（軽量インラインアイコン）
+  var EMBLEMS = {
+    DE: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5a3 3 0 0 0 3 3H14"/></svg>',
+    DG: '<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 10l7-7 7 7"/><path d="M5 20h14"/></svg>',
+    TE: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M14.5 19a4.5 4.5 0 0 1 6 0"/></svg>',
+    TG: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>'
   };
 
-  var state = { idx:0, s1:0, s2:0, locked:false, resultCode:"" };
+  var TYPES = {
+    DE: {
+      name: "アーキテクト",
+      sub: "（仕組み設計士）",
+      axesLine: "D: Doctor（院長主導）× E: Efficiency（効率化）",
+      codeParts: [
+        { letter: "D", word: "Doctor（院長主導）", amber: false },
+        { letter: "E", word: "Efficiency（効率化）", amber: true }
+      ],
+      meaning: "D＝Doctor（院長主導） ／ E＝Efficiency（効率化）",
+      catchphrase: "まず自分の1時間を仕組みで取り戻す、最短ルートの設計者",
+      oneliner: "自動化の起点は「院長自身の時間」。まず自分の作業を空けるのが最速ルートのタイプです。",
+      overview: "新しいツールを自分で検証し、再現性のあるルールやひな形へ落とし込む力に優れています。感覚ではなく仕組みで医院を回したい意識が強く、「院長自身がボトルネックになっている事務・文書作成」をAIに肩代わりさせることで、一気に診療と経営の余白が生まれます。",
+      traits: [
+        { label: "仕組み設計力", val: 94, amber: false },
+        { label: "時短インパクト", val: 90, amber: false },
+        { label: "発信・展開力", val: 58, amber: true },
+        { label: "現場巻き込み力", val: 54, amber: true }
+      ],
+      traitsNote: "※ 数値が低めの項目も弱点ではなく設計方針の違いです。DEタイプはまず「仕組み設計」と「時短」に振り切るのが最短ルートで、現場巻き込みや発信は自分の余白ができてから補えば十分です。",
+      aruaru: [
+        "「自分でやった方が早い」と診療後に残って資料やマニュアルを書き上げ、気づけば毎回ラストまで院内にいる",
+        "新しいAIやツールを試すのは好きだが、完成度を高めすぎてスタッフへ共有するタイミングを逃しがち",
+        "同じ説明や似た文書を何度も作っている瞬間に強いストレスを感じ、すぐテンプレート化したくなる"
+      ],
+      strengths: [
+        "院長自身が一気に試作品を作れるため、AI導入の初速が圧倒的に速い",
+        "属人化を嫌い、誰が見ても再現できるマニュアルやチェックリストへ整えるのが得意",
+        "ツールの費用対効果（どれだけ時間を削減できるか）を冷静に見極められる"
+      ],
+      weaknesses: [
+        "「100点の仕組み」を一人で作り込もうとして、運用開始まで時間がかかりすぎる",
+        "現場スタッフから「また院長が新しいルールを増やした」と温度差が生まれやすい"
+      ],
+      bestMatch: "TG コミュニケーター",
+      bestAxis: "T=Team（チーム主導）× G=Growth（拡大）",
+      bestDesc: "自分が設計した仕組みを、患者さんや院内へ温かく広げてくれる最高の補完パートナーです。",
+      cautionMatch: "TE オーガナイザー",
+      cautionAxis: "T=Team（チーム主導）× E=Efficiency（効率化）",
+      cautionDesc: "スピード重視の自分と、現場の納得感重視の相手で導入テンポがズレやすい傾向があります。",
+      commTip: "いきなり完成版を「明日からこれで」と渡さず、「まず自分の作業が30分減った試作品なんだけど、現場で使いにくい点だけ教えて」と70点の叩き台＋感想依頼で共有すると、スタッフが一気に味方になります。",
+      actions: [
+        { title: "院長の定型文書をひな形化する", meta: "今夜の診療後に5分・難易度★☆☆", desc: "診療後に書いている院内連絡・一般的な案内文・会議メモ要約など、毎回発生する文章作成からAIに任せて週2〜3時間の余白を作ります。" },
+        { title: "頻出する一般的な治療説明をシート化する", meta: "まずは10分で試作・難易度★☆☆", desc: "口頭で何度も繰り返している一般的な治療の流れやセルフケア案内をAIで整理し、説明の質を揃えながら時間を短縮します。" },
+        { title: "1日15分の「ひとりAI部署」検証枠を固定する", meta: "毎日15分・定着ステップ", desc: "まずはスタッフを巻き込まず、自分の負担が一番減る1業務だけを完璧に自動化してから院内展開するのが最短ルートです。" }
+      ],
+      linePerk: "DE（アーキテクト）専用・院長の時短に直結するAIプロンプト集"
+    },
+    DG: {
+      name: "フロントマン",
+      sub: "（専門性拡張）",
+      axesLine: "D: Doctor（院長主導）× G: Growth（拡大）",
+      codeParts: [
+        { letter: "D", word: "Doctor（院長主導）", amber: false },
+        { letter: "G", word: "Growth（拡大）", amber: true }
+      ],
+      meaning: "D＝Doctor（院長主導） ／ G＝Growth（拡大）",
+      catchphrase: "院長の知見をAIで増幅し、選ばれる医院を牽引する開拓者",
+      oneliner: "自動化の起点は「院長の知見」。専門性をAIで増幅させ、集患やブランディングを牽引するタイプです。",
+      overview: "歯科医師としての専門性や医院のビジョンを言語化し、地域での認知拡大やブランディングへつなげる推進力が高いタイプです。AIを単なる時短ツールにとどめず、院長の思考や専門知識を分かりやすく届ける「広報・企画チーム」として活用すると最大の成果が出ます。",
+      traits: [
+        { label: "発信・展開力", val: 94, amber: true },
+        { label: "仕組み設計力", val: 84, amber: false },
+        { label: "時短インパクト", val: 64, amber: false },
+        { label: "現場巻き込み力", val: 56, amber: true }
+      ],
+      traitsNote: "※ 数値の差は優先順位の違いです。DGタイプはまず「発信・展開力」と「仕組み設計」で医院の強みを広げ、現場の運用定着はテンプレート化とスタッフ連携で後から整える設計が最適です。",
+      aruaru: [
+        "「この治療の価値をもっと知ってほしい！」と想いは強いのに、記事やSNSにまとめる時間がなく下書きだけ溜まる",
+        "勉強会や学会で得た知見を医院の強みに変えたいのに、診療に追われて発信が3日坊主になりがち",
+        "HPや一般的な説明資料を見るたび「本当はもっと専門性が伝わる表現に直したい」と感じている"
+      ],
+      strengths: [
+        "医院の方向性や強みを自分の言葉で語れるため、AIに渡す一次情報（専門性）の質が非常に高い",
+        "新しい施策への決断が速く、Web発信やカウンセリング設計で明確な差別化を作れる",
+        "目先の作業だけでなく、中長期的な医院ブランド価値を見据えた投資判断ができる"
+      ],
+      weaknesses: [
+        "発信や新企画を広げすぎて、院内の定型業務やスタッフのオペレーションが追いつかなくなる",
+        "「自分が納得する表現」にこだわりすぎて、AIの下書きを結局ぜんぶ書き直してしまう"
+      ],
+      bestMatch: "TE オーガナイザー",
+      bestAxis: "T=Team（チーム主導）× E=Efficiency（効率化）",
+      bestDesc: "自分が広げた集患・新企画の受け皿を、現場で安定運用してくれる頼もしい存在です。",
+      cautionMatch: "DE アーキテクト",
+      cautionAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
+      cautionDesc: "拡大・挑戦したい自分と、まず守りと効率化を固めたい相手で優先順位が分かれやすいです。",
+      commTip: "新企画や発信を院内へ共有するときは「集患や売上のため」だけでなく、「患者さんの不安が減り、スタッフの説明負担も軽くなる」という現場メリットとセットで伝えるとチーム全体が前向きに動きます。",
+      actions: [
+        { title: "院長の専門メモからコラム・SNS下書きを自動生成する", meta: "隙間時間に5分・難易度★☆☆", desc: "頭の中にある専門知識を3分メモしてAIに構成させ、記事や投稿の作成時間を1/5へ短縮します。" },
+        { title: "一般的な治療比較・予防説明シートをAIと共同作成する", meta: "まずは10分で下書き・難易度★☆☆", desc: "患者さんが迷いやすい治療法の一般的な特徴・流れ・ケア方法を分かりやすく整理し、納得感を高めます。" },
+        { title: "「よくある質問→発信」の15分ルーティンを固定する", meta: "週1回15分・定着ステップ", desc: "毎週ゼロから企画を考えず、診療で多い一般的な疑問を1つ選び、AIでWeb記事＋院内掲示へ展開する型を作ります。" }
+      ],
+      linePerk: "DG（フロントマン）専用・専門性を届ける発信＆説明資料プロンプト集"
+    },
+    TE: {
+      name: "オーガナイザー",
+      sub: "（現場最適化）",
+      axesLine: "T: Team（チーム主導）× E: Efficiency（効率化）",
+      codeParts: [
+        { letter: "T", word: "Team（チーム主導）", amber: false },
+        { letter: "E", word: "Efficiency（効率化）", amber: true }
+      ],
+      meaning: "T＝Team（チーム主導） ／ E＝Efficiency（効率化）",
+      catchphrase: "現場の余力と笑顔を守り、チーム全体で軽く回る医院をつくる調整役",
+      oneliner: "自動化の起点は「スタッフの余力」。現場の定型業務をAIで巻き取り、チーム全体を軽くするタイプです。",
+      overview: "スタッフ一人ひとりの負担や現場の空気を敏感に察知し、「全員が無理なく続けられる仕組み」を大切にするタイプです。トップダウンでツールを押し付けるのではなく、現場の「これ面倒だな」をAIでそっと取り除くことで、離職防止と業務効率化を同時に実現できます。",
+      traits: [
+        { label: "現場巻き込み力", val: 92, amber: true },
+        { label: "時短インパクト", val: 88, amber: false },
+        { label: "仕組み設計力", val: 68, amber: false },
+        { label: "発信・展開力", val: 52, amber: true }
+      ],
+      traitsNote: "※ 発信スコアが控えめなのは、まず足元の「現場の余力」を最優先するTEタイプならではの強みです。院内業務が軽くなってから発信へ広げると無理なく継続できます。",
+      aruaru: [
+        "スタッフの残業やバタつきが気になり、便利なツールを導入したくても「今は忙しそうだから…」と提案を先延ばしにしがち",
+        "新人教育や引き継ぎのたびに「口頭で教える負担が大きいな」と感じつつ、マニュアル更新が後回しになっている",
+        "現場の合意を大切にするあまり、検討だけで数週間が過ぎて結局これまでのやり方に戻ってしまう"
+      ],
+      strengths: [
+        "受付・診療補助・引き継ぎなど、現場のリアルなボトルネックを正確に把握している",
+        "スタッフの納得感を大切にできるため、一度定着した仕組みが長く安定して回り続ける",
+        "チーム全体の心理的安全性を保ちながら、無理のないペースで改善を進められる"
+      ],
+      weaknesses: [
+        "「全員が賛成してから」と待ちすぎて、最初の一歩が重くなりがち",
+        "現場に任せきりにすると、AI活用の基準や出力の品質が担当者ごとにバラつきやすい"
+      ],
+      bestMatch: "DG フロントマン",
+      bestAxis: "D=Doctor（院長主導）× G=Growth（拡大）",
+      bestDesc: "外向きに新しい風を吹かせる相手と組むと、攻めと守りのバランスが最強になります。",
+      cautionMatch: "DE アーキテクト",
+      cautionAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
+      cautionDesc: "一気に変えたい相手に対して「現場が疲弊しないか」とブレーキを踏みたくなる場面が出やすいです。",
+      commTip: "「AIを導入しよう」と大げさに宣言せず、「一番めんどくさい書類・案内文を1つだけ楽にする実験を、まず1人のスタッフと1週間だけ試そう」と小さく始めると現場の抵抗がなくなります。",
+      actions: [
+        { title: "新人教育・業務チェックリストをAIで読みやすく整形する", meta: "まずは10分で1枚・難易度★☆☆", desc: "スタッフが箇条書きで出した手順メモをAIに構造化させ、口頭指導とマニュアル更新の負担を大幅に減らします。" },
+        { title: "受付・問い合わせの一般的な定型回答をひな形化する", meta: "空き時間に10分・難易度★☆☆", desc: "予約変更や初診の持ち物案内など、毎日繰り返す定型やり取りのテンプレートをチームで共有します。" },
+        { title: "朝礼・ミーティングメモをAIで3行要約する", meta: "毎回5分・定着ステップ", desc: "話し合った内容を「決定事項・担当・期限」の3点に自動整理し、申し送り漏れと残業を防ぎます。" }
+      ],
+      linePerk: "TE（オーガナイザー）専用・マニュアル化＆現場時短プロンプト集"
+    },
+    TG: {
+      name: "コミュニケーター",
+      sub: "（接点最大化）",
+      axesLine: "T: Team（チーム主導）× G: Growth（拡大）",
+      codeParts: [
+        { letter: "T", word: "Team（チーム主導）", amber: false },
+        { letter: "G", word: "Growth（拡大）", amber: true }
+      ],
+      meaning: "T＝Team（チーム主導） ／ G＝Growth（拡大）",
+      catchphrase: "患者さんとの温かな接点をAIで支え、医院のファンを増やす共創リーダー",
+      oneliner: "自動化の起点は「患者さんとの接点」。AIを駆使した丁寧なフォローで、医院のファンを増やすタイプです。",
+      overview: "患者さんの不安への寄り添いや、スタッフとの信頼関係を医院の最大の資産と捉えるタイプです。AIに「冷たい省力化」ではなく「丁寧なコミュニケーションの下支え」を任せることで、チーム全員がホスピタリティを発揮しながら予防定着・紹介・ファン化を広げられます。",
+      traits: [
+        { label: "現場巻き込み力", val: 90, amber: true },
+        { label: "発信・展開力", val: 88, amber: true },
+        { label: "仕組み設計力", val: 62, amber: false },
+        { label: "時短インパクト", val: 58, amber: false }
+      ],
+      traitsNote: "※ 仕組み設計の数値が中立なのは、人との温かな接点を最重視するTGタイプの特徴です。細かな型づくりはAIテンプレートを借りて補うことで、強みのファン化力が最大化します。",
+      aruaru: [
+        "患者さんへ丁寧なフォローや院内ニュース・SNSを届けたいのに、文面作成に時間がかかって更新が止まりがち",
+        "スタッフと「こんな企画やったら患者さん喜ぶよね！」と盛り上がるが、準備の段取りで力尽きてしまう",
+        "口コミへの返信や季節のお知らせなど「心のこもった表現」を考えすぎて、1通に20分以上かけてしまう"
+      ],
+      strengths: [
+        "患者さん目線のやさしい言葉選びや、医院の温かさを伝えるストーリー設計が得意",
+        "スタッフを巻き込んで「一緒に医院を良くしよう」という前向きな空気を作れる",
+        "紹介・予防メンテナンス・口コミなど、長期的な医院のファン基盤を育てる素養が高い"
+      ],
+      weaknesses: [
+        "アイデアや接点施策が増えすぎて、裏側の業務フローや優先順位が散らかりやすい",
+        "「AIで作った文章は温かみがないのでは？」と感じて活用にブレーキがかかりやすい"
+      ],
+      bestMatch: "DE アーキテクト",
+      bestAxis: "D=Doctor（院長主導）× E=Efficiency（効率化）",
+      bestDesc: "自分の温かな企画やアイデアを、再現できる型・自動化フローへ整えてくれるベストパートナーです。",
+      cautionMatch: "TG 同士 / DG フロントマン",
+      cautionAxis: "G=Growth（拡大志向）同士",
+      cautionDesc: "面白いアイデアが次々湧く反面、裏側の整理役がいないとタスクが溢れやすくなります。",
+      commTip: "AIを使う目的を「冷たく省力化するためではなく、患者さんと笑顔で向き合う時間を増やすため」とチームで言語化しておくと、スタッフ全員が前向きにAIを下書きパートナーとして活用できます。",
+      actions: [
+        { title: "口コミ返信・季節の案内・予防リコール文面をひな形化する", meta: "まずは5分で1通・難易度★☆☆", desc: "医院らしい丁寧なトーンをAIに指定して下書きを30秒で作り、最後に人の手で温かみを添える運用にします。" },
+        { title: "現場で出た「患者さんの素朴な疑問」をSNS・院内ニュース化する", meta: "昼休み10分で作成・難易度★☆☆", desc: "スタッフが普段よく受ける一般的な質問をメモし、AIで親しみやすい解説コンテンツへ変換します。" },
+        { title: "接点施策を「月1テーマ」に絞って回す", meta: "月1回15分・定着ステップ", desc: "あれもこれも抱え込まず「今月はメンテナンス案内だけ」と1テーマに集中し、チームで小さな成功体験を積みます。" }
+      ],
+      linePerk: "TG（コミュニケーター）専用・丁寧なフォロー＆ファン化プロンプト集"
+    }
+  };
+
+  var state = {
+    idx: 0,
+    answers: [],
+    shuffled: [],
+    locked: false,
+    resultCode: ""
+  };
 
   var views = {
     landing: document.getElementById("view-landing"),
     quiz: document.getElementById("view-quiz"),
+    analyzing: document.getElementById("view-analyzing"),
     result: document.getElementById("view-result")
   };
   function show(name){
     views.landing.classList.toggle("active", name==="landing");
     views.quiz.classList.toggle("active", name==="quiz");
+    views.analyzing.classList.toggle("active", name==="analyzing");
     views.result.classList.toggle("active", name==="result");
     window.scrollTo({top:0, behavior:"auto"});
   }
@@ -585,21 +1346,77 @@ a{color:var(--teal-dark)}
   var elAxisTag = document.getElementById("axis-tag");
   var elQ = document.getElementById("quiz-q");
   var elOptions = document.getElementById("options");
+  var elBtnBack = document.getElementById("btn-back");
+  var elAnalyzingSub = document.getElementById("analyzing-sub");
+  var elAnalyzingBar = document.getElementById("analyzing-bar-fill");
+  var elBtnCopy = document.getElementById("btn-copy");
+  var elCodeBox = document.getElementById("code-box");
+  var elBtnShareCopy = document.getElementById("btn-share-copy");
   var letters = ["A","B","C","D"];
+  var analyzeTimers = [];
+  var copyBtnTimer = null;
+  var shareCopyTimer = null;
+
+  function shuffleOptions(options) {
+    for (var i = options.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = options[i];
+      options[i] = options[j];
+      options[j] = temp;
+    }
+    return options;
+  }
+
+  function resetQuizState(){
+    analyzeTimers.forEach(clearTimeout);
+    analyzeTimers = [];
+    state.idx = 0;
+    state.answers = new Array(QUESTIONS.length);
+    state.shuffled = QUESTIONS.map(function(q){ return shuffleOptions(q.options.slice()); });
+    state.locked = false;
+    state.resultCode = "";
+  }
+
+  function calcScores(){
+    var s1 = 0, s2 = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var ans = state.answers[i];
+      if (!ans) continue;
+      if (QUESTIONS[i].axis === 1) s1 += ans.score;
+      else s2 += ans.score;
+    }
+    return { s1: s1, s2: s2 };
+  }
 
   function renderQuestion(){
     var q = QUESTIONS[state.idx];
-    elQCurrent.textContent = String(state.idx+1);
+    var prevAns = state.answers[state.idx];
+    elQCurrent.textContent = String(state.idx + 1);
     var remain = QUESTIONS.length - state.idx;
     elQRemain.textContent = "あと" + remain + "問";
     elFill.style.width = ((state.idx) / QUESTIONS.length * 100) + "%";
-    elAxisTag.textContent = q.axis === 1 ? "軸：主導権 ― 誰が自動化を回すか" : "軸：目的 ― 何のために自動化するか";
+
+    if (q.axis === 1) {
+      elAxisTag.textContent = "軸1：主導権（D:院長主導 ／ T:チーム主導）";
+      elAxisTag.classList.remove("axis-2");
+    } else {
+      elAxisTag.textContent = "軸2：目的（E:効率化 ／ G:拡大）";
+      elAxisTag.classList.add("axis-2");
+    }
+
+    elBtnBack.classList.toggle("hidden", state.idx === 0);
     elQ.textContent = q.text;
     elOptions.innerHTML = "";
-    q.options.forEach(function(opt, i){
+
+    var randomizedOptions = state.shuffled[state.idx];
+
+    randomizedOptions.forEach(function(opt, i){
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-btn";
+      if (prevAns && prevAns.score === opt.s) {
+        btn.classList.add("selected");
+      }
       var letter = document.createElement("span");
       letter.className = "opt-letter";
       letter.textContent = letters[i];
@@ -607,27 +1424,56 @@ a{color:var(--teal-dark)}
       label.textContent = opt.t;
       btn.appendChild(letter);
       btn.appendChild(label);
-      btn.addEventListener("click", function(){ answer(btn, opt.s, q.axis); });
+      btn.addEventListener("click", function(){ answer(btn, opt.s); });
       elOptions.appendChild(btn);
     });
+
+    window.scrollTo({top:0, behavior:"auto"});
   }
 
-  function answer(btn, score, axis){
+  function answer(btn, score){
     if (state.locked) return;
     state.locked = true;
+
+    var prevSelected = elOptions.querySelector(".option-btn.selected");
+    if (prevSelected) prevSelected.classList.remove("selected");
     btn.classList.add("selected");
-    if (axis === 1) state.s1 += score; else state.s2 += score;
-    elFill.style.width = ((state.idx+1) / QUESTIONS.length * 100) + "%";
+
+    state.answers[state.idx] = { score: score };
+    elFill.style.width = ((state.idx + 1) / QUESTIONS.length * 100) + "%";
+
     setTimeout(function(){
       state.idx += 1;
       state.locked = false;
       if (state.idx >= QUESTIONS.length) {
-        showResult();
+        runAnalyzing();
       } else {
         views.quiz.classList.remove("active"); void views.quiz.offsetWidth; views.quiz.classList.add("active");
         renderQuestion();
       }
-    }, 220);
+    }, 280);
+  }
+
+  function runAnalyzing(){
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    show("analyzing");
+    elAnalyzingSub.textContent = "主導権と目的のバランスを集計中…";
+    elAnalyzingBar.style.transition = "none";
+    elAnalyzingBar.style.width = "0%";
+    void elAnalyzingBar.offsetWidth;
+
+    if (reduced) {
+      elAnalyzingBar.style.width = "100%";
+      analyzeTimers.push(setTimeout(showResult, 220));
+      return;
+    }
+
+    elAnalyzingBar.style.transition = "width .95s cubic-bezier(.22,1,.36,1)";
+    elAnalyzingBar.style.width = "100%";
+    analyzeTimers.push(setTimeout(function(){
+      elAnalyzingSub.textContent = "あなたの医院の「あるある」と最初の一手を判定中…";
+    }, 500));
+    analyzeTimers.push(setTimeout(showResult, 1050));
   }
 
   function dominantPct(score){
@@ -637,9 +1483,15 @@ a{color:var(--teal-dark)}
     return Math.round(50 + (score / 12) * 50);
   }
 
-  function setPole(el, label, pct, dominant){
+  function setPole(el, label, enLabel, pct, dominant){
     el.textContent = "";
     el.appendChild(document.createTextNode(label));
+    if (enLabel) {
+      var en = document.createElement("span");
+      en.className = "pole-en";
+      en.textContent = "(" + enLabel + ")";
+      el.appendChild(en);
+    }
     if (dominant) {
       var s = document.createElement("span");
       s.className = "pct";
@@ -651,6 +1503,116 @@ a{color:var(--teal-dark)}
     }
   }
 
+  function setAxisBar(barEl, leftEl, leftPct, isLeftDominant){
+    barEl.classList.toggle("dom-left", isLeftDominant);
+    barEl.classList.toggle("dom-right", !isLeftDominant);
+    leftEl.style.width = "50%";
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        leftEl.style.width = leftPct + "%";
+      });
+    });
+  }
+
+  function renderBulletList(containerId, items){
+    var ul = document.getElementById(containerId);
+    ul.innerHTML = "";
+    items.forEach(function(txt){
+      var li = document.createElement("li");
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderTraits(traits){
+    var wrap = document.getElementById("r-traits");
+    wrap.innerHTML = "";
+    var fills = [];
+    traits.forEach(function(tr){
+      var item = document.createElement("div");
+      item.className = "trait-item";
+
+      var meta = document.createElement("div");
+      meta.className = "trait-meta";
+      var nameSpan = document.createElement("span");
+      nameSpan.textContent = tr.label;
+      var valSpan = document.createElement("span");
+      valSpan.className = "t-val";
+      valSpan.textContent = tr.val + " / 100";
+      meta.appendChild(nameSpan);
+      meta.appendChild(valSpan);
+
+      var track = document.createElement("div");
+      track.className = "trait-track";
+      var fill = document.createElement("div");
+      fill.className = "trait-fill" + (tr.amber ? " amber" : "");
+      fill.style.width = "0%";
+      track.appendChild(fill);
+
+      item.appendChild(meta);
+      item.appendChild(track);
+      wrap.appendChild(item);
+      fills.push({ el: fill, val: tr.val });
+    });
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        fills.forEach(function(f){ f.el.style.width = f.val + "%"; });
+      });
+    });
+  }
+
+  function renderAruaru(items){
+    var ul = document.getElementById("r-aruaru");
+    ul.innerHTML = "";
+    items.forEach(function(txt, i){
+      var li = document.createElement("li");
+      var num = document.createElement("span");
+      num.className = "aruaru-num";
+      num.textContent = String(i + 1);
+      var span = document.createElement("span");
+      span.textContent = txt;
+      li.appendChild(num);
+      li.appendChild(span);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderActions(actions){
+    var ol = document.getElementById("r-actions");
+    ol.innerHTML = "";
+    actions.forEach(function(act, i){
+      var li = document.createElement("li");
+      var badge = document.createElement("span");
+      badge.className = "action-step";
+      badge.textContent = "STEP " + (i + 1);
+
+      var body = document.createElement("div");
+      var head = document.createElement("div");
+      head.className = "action-head";
+      var title = document.createElement("div");
+      title.className = "action-title";
+      title.textContent = act.title;
+      head.appendChild(title);
+      if (act.meta) {
+        var meta = document.createElement("span");
+        meta.className = "action-meta";
+        meta.textContent = act.meta;
+        head.appendChild(meta);
+      }
+      var desc = document.createElement("div");
+      desc.className = "action-desc";
+      desc.textContent = act.desc;
+      body.appendChild(head);
+      body.appendChild(desc);
+
+      li.appendChild(badge);
+      li.appendChild(body);
+      ol.appendChild(li);
+    });
+  }
+
+  // 累計完了数が閾値以上の場合のみ全体タイプ分布バーを描画
   function renderDistribution(distData, currentCode){
     var card = document.getElementById("dist-card");
     var list = document.getElementById("dist-list");
@@ -663,6 +1625,7 @@ a{color:var(--teal-dark)}
 
     totalEl.textContent = "累計 " + distData.totalCount.toLocaleString() + "件の診断データ";
     list.innerHTML = "";
+    var fills = [];
 
     ["DE", "DG", "TE", "TG"].forEach(function(code){
       var ratio = (distData.ratios && typeof distData.ratios[code] === "number") ? distData.ratios[code] : 0;
@@ -676,7 +1639,11 @@ a{color:var(--teal-dark)}
 
       var left = document.createElement("span");
       left.className = "dist-type-label";
-      left.textContent = code + "｜" + TYPES[code].name;
+      var codeSpan = document.createElement("span");
+      codeSpan.className = "dist-type-code";
+      codeSpan.textContent = code;
+      left.appendChild(codeSpan);
+      left.appendChild(document.createTextNode(TYPES[code].name + TYPES[code].sub));
       if (isMine) {
         var badge = document.createElement("span");
         badge.className = "dist-badge";
@@ -695,45 +1662,124 @@ a{color:var(--teal-dark)}
       track.className = "dist-track";
       var fill = document.createElement("div");
       fill.className = "dist-fill";
-      fill.style.width = Math.min(100, Math.max(0, ratio)) + "%";
+      fill.style.width = "0%";
       track.appendChild(fill);
 
       item.appendChild(top);
       item.appendChild(track);
       list.appendChild(item);
+      fills.push({ el: fill, pct: Math.min(100, Math.max(0, ratio)) });
     });
 
     card.classList.add("show");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        fills.forEach(function(f){ f.el.style.width = f.pct + "%"; });
+      });
+    });
+  }
+
+  function buildShareText(code, type){
+    return "【歯科医院AI自動化タイプ診断】\n"
+      + "私のタイプは「" + type.name + " " + type.sub + "（" + code + "）」でした！\n"
+      + type.axesLine + "\n\n"
+      + "無料・1分・12問で歯科医院に合うAI自動化の最初の一手が分かります。\n"
+      + "#歯科AIラボ #歯科医院AI自動化タイプ診断";
   }
 
   function showResult(){
-    var s1 = state.s1, s2 = state.s2;
+    var scores = calcScores();
+    var s1 = scores.s1, s2 = scores.s2;
     var pole1 = s1 >= 0 ? "D" : "T";
     var pole2 = s2 > 0 ? "G" : "E";
     var code = pole1 + pole2;
     state.resultCode = code;
     var type = TYPES[code];
 
+    document.getElementById("r-emblem").innerHTML = EMBLEMS[code];
     document.getElementById("r-code").textContent = code;
-    document.getElementById("r-name").textContent = type.name;
-    document.getElementById("r-axes-line").textContent = type.axesLine;
+
+    var elRName = document.getElementById("r-name");
+    elRName.textContent = "";
+    elRName.appendChild(document.createTextNode(type.name));
+    var subSpan = document.createElement("span");
+    subSpan.className = "result-sub";
+    subSpan.textContent = type.sub;
+    elRName.appendChild(subSpan);
+
+    var elAxes = document.getElementById("r-axes-line");
+    elAxes.textContent = "";
+    type.codeParts.forEach(function(part, idx){
+      if (idx > 0) {
+        var sep = document.createElement("span");
+        sep.className = "axis-x";
+        sep.textContent = "×";
+        elAxes.appendChild(sep);
+      }
+      var chip = document.createElement("span");
+      chip.className = "axis-chip" + (part.amber ? " amber" : "");
+      var b = document.createElement("b");
+      b.textContent = part.letter;
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode("= " + part.word));
+      elAxes.appendChild(chip);
+    });
+    document.getElementById("r-catch").textContent = type.catchphrase;
     document.getElementById("r-oneliner").textContent = type.oneliner;
+    document.getElementById("r-overview").textContent = type.overview;
+    document.getElementById("r-traits-note").textContent = type.traitsNote;
+
+    document.getElementById("r-best-match").textContent = type.bestMatch;
+    document.getElementById("r-best-axis").textContent = type.bestAxis;
+    document.getElementById("r-best-desc").textContent = type.bestDesc;
+    document.getElementById("r-caution-match").textContent = type.cautionMatch;
+    document.getElementById("r-caution-axis").textContent = type.cautionAxis;
+    document.getElementById("r-caution-desc").textContent = type.cautionDesc;
+    document.getElementById("r-comm-tip").textContent = type.commTip;
+
+    document.getElementById("cta-line-perk").textContent = type.linePerk;
     document.getElementById("cb-code").textContent = code;
+    document.getElementById("cb-meaning").textContent = type.meaning;
+    document.getElementById("gate-code-step1").textContent = code;
     document.getElementById("gate-code-example").textContent = code;
+
+    renderAruaru(type.aruaru);
+    renderBulletList("r-strengths", type.strengths);
+    renderBulletList("r-weaknesses", type.weaknesses);
+    renderActions(type.actions);
+
+    // SNSシェアリンクを更新
+    var shareText = buildShareText(code, type);
+    document.getElementById("btn-share-x").href =
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(APP_URL);
+    document.getElementById("btn-share-line").href =
+      "https://line.me/R/share?text=" + encodeURIComponent(shareText + "\n" + APP_URL);
 
     var pct1 = dominantPct(s1);
     var pct2 = dominantPct(s2);
-    setPole(document.getElementById("pole-d"), "院長主導", pct1, pole1 === "D");
-    setPole(document.getElementById("pole-t"), "チーム主導", pct1, pole1 === "T");
-    setPole(document.getElementById("pole-e"), "効率化", pct2, pole2 === "E");
-    setPole(document.getElementById("pole-g"), "拡大", pct2, pole2 === "G");
-
-    document.getElementById("bar1-left").style.width = plusShare(s1) + "%";
-    document.getElementById("bar2-left").style.width = (100 - plusShare(s2)) + "%";
+    setPole(document.getElementById("pole-d"), "D：院長主導", "Doctor", pct1, pole1 === "D");
+    setPole(document.getElementById("pole-t"), "T：チーム主導", "Team", pct1, pole1 === "T");
+    setPole(document.getElementById("pole-e"), "E：効率化", "Efficiency", pct2, pole2 === "E");
+    setPole(document.getElementById("pole-g"), "G：拡大", "Growth", pct2, pole2 === "G");
 
     document.getElementById("dist-card").classList.remove("show");
     show("result");
 
+    setAxisBar(
+      document.getElementById("bar1"),
+      document.getElementById("bar1-left"),
+      plusShare(s1),
+      pole1 === "D"
+    );
+    setAxisBar(
+      document.getElementById("bar2"),
+      document.getElementById("bar2-left"),
+      100 - plusShare(s2),
+      pole2 === "E"
+    );
+    renderTraits(type.traits);
+
+    // 診断完了イベント送信とタイプ分布の取得・描画
     trackEvent("complete", {
       typeCode: code,
       s1: s1,
@@ -741,10 +1787,12 @@ a{color:var(--teal-dark)}
       pct1: pct1,
       pct2: pct2
     }).then(function(res){
+      if (state.resultCode !== code) return;
       if (res && res.ok && typeof res.totalCount === "number") {
         renderDistribution(res, code);
       } else {
         fetchDistribution().then(function(dist){
+          if (state.resultCode !== code) return;
           renderDistribution(dist, code);
         });
       }
@@ -752,20 +1800,22 @@ a{color:var(--teal-dark)}
   }
 
   document.getElementById("btn-start").addEventListener("click", function(){
-    state.idx = 0; state.s1 = 0; state.s2 = 0; state.locked = false;
+    resetQuizState();
     trackEvent("start");
     show("quiz");
     renderQuestion();
   });
 
-  document.getElementById("btn-restart").addEventListener("click", function(){
-    state.idx = 0; state.s1 = 0; state.s2 = 0; state.locked = false; state.resultCode = "";
-    show("landing");
+  elBtnBack.addEventListener("click", function(){
+    if (state.locked || state.idx <= 0) return;
+    state.idx -= 1;
+    views.quiz.classList.remove("active"); void views.quiz.offsetWidth; views.quiz.classList.add("active");
+    renderQuestion();
   });
 
-  document.getElementById("btn-line").addEventListener("click", function(){
-    var code = state.resultCode || document.getElementById("cb-code").textContent;
-    trackEvent("line_click", { typeCode: code });
+  document.getElementById("btn-restart").addEventListener("click", function(){
+    resetQuizState();
+    show("landing");
   });
 
   var toast = document.getElementById("toast");
@@ -774,27 +1824,84 @@ a{color:var(--teal-dark)}
     toast.textContent = msg;
     toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
   }
 
-  document.getElementById("btn-copy").addEventListener("click", function(){
-    var code = state.resultCode || document.getElementById("cb-code").textContent;
-    function done(){ showToast("診断コード「" + code + "」をコピーしました"); }
+  function copyToClipboard(text, onSuccess, onFail){
     function fallback(){
       var ta = document.createElement("textarea");
-      ta.value = code;
+      ta.value = text;
+      ta.setAttribute("readonly", "");
       ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); }
-      catch(e){ showToast("コードは「" + code + "」です"); }
+      ta.setSelectionRange(0, 99999);
+      try { document.execCommand("copy"); onSuccess(); }
+      catch(e){ onFail(); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(done).catch(fallback);
+      navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
     } else {
       fallback();
     }
+  }
+
+  function markCopyButtonDone(code){
+    elBtnCopy.textContent = "「" + code + "」をコピーしました ✓";
+    elBtnCopy.classList.add("copied");
+    elCodeBox.classList.add("copied");
+    if (copyBtnTimer) clearTimeout(copyBtnTimer);
+    copyBtnTimer = setTimeout(function(){
+      elBtnCopy.textContent = "コードをコピー";
+      elBtnCopy.classList.remove("copied");
+      elCodeBox.classList.remove("copied");
+    }, 2600);
+  }
+
+  function copyCode(fromLineBtn){
+    var code = state.resultCode || document.getElementById("cb-code").textContent;
+    copyToClipboard(
+      code,
+      function(){
+        markCopyButtonDone(code);
+        showToast(
+          fromLineBtn
+            ? "「" + code + "」をコピーしました！LINEで送信してください"
+            : "「" + code + "」をコピーしました！"
+        );
+      },
+      function(){
+        showToast("診断コードは「" + code + "」です");
+      }
+    );
+  }
+
+  elBtnCopy.addEventListener("click", function(){ copyCode(false); });
+  document.getElementById("btn-line").addEventListener("click", function(){
+    var code = state.resultCode || document.getElementById("cb-code").textContent;
+    trackEvent("line_click", { typeCode: code });
+    copyCode(true);
+  });
+
+  elBtnShareCopy.addEventListener("click", function(){
+    var code = state.resultCode || "DE";
+    var type = TYPES[code] || TYPES.DE;
+    var payload = buildShareText(code, type) + "\n" + APP_URL;
+    copyToClipboard(
+      payload,
+      function(){
+        elBtnShareCopy.textContent = "結果とURLをコピーしました ✓";
+        if (shareCopyTimer) clearTimeout(shareCopyTimer);
+        shareCopyTimer = setTimeout(function(){
+          elBtnShareCopy.textContent = "結果テキストとURLをコピー";
+        }, 2200);
+        showToast("診断結果とURLをコピーしました");
+      },
+      function(){
+        showToast("URL: " + APP_URL);
+      }
+    );
   });
 })();
 </script>
