@@ -102,25 +102,39 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   padding:0 16px calc(48px + env(safe-area-inset-bottom, 0px));
 }
 
-/* Brand Header */
+/* Brand Header (compact for first-view immediate start) */
+.top-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px 2px 6px;
+}
 .brand{
-  display:flex; align-items:center; gap:12px;
-  padding:18px 2px 6px;
+  display:flex; align-items:center; gap:9px;
 }
 .brand-mark{
-  width:46px;height:46px;border-radius:50%;
+  width:36px;height:36px;border-radius:50%;
   background:#1a202c; color:#fff;
   display:grid; place-items:center; overflow:hidden;
   flex:none;
   border:1.5px solid rgba(16,185,129,.45);
-  box-shadow:0 4px 14px rgba(0,0,0,.18);
+  box-shadow:0 3px 10px rgba(0,0,0,.16);
 }
 .brand-mark img{
   width:100%; height:100%; object-fit:cover; display:block;
   transform:scale(1.06);
 }
-.brand-name{font-weight:800; font-size:15px; letter-spacing:.04em; line-height:1.2}
-.brand-sub{font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.06em}
+.brand-name{font-weight:800; font-size:14px; letter-spacing:.04em; line-height:1.2}
+.brand-sub{font-size:10px; color:var(--muted); font-weight:600; letter-spacing:.05em}
+.top-pills{
+  display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;
+}
+.top-pill{
+  font-size:10.5px; font-weight:800; color:var(--accent-text);
+  background:var(--accent-soft); padding:3px 9px; border-radius:999px;
+  white-space:nowrap;
+}
+.top-pill.teal{
+  color:var(--teal-text); background:var(--surface2);
+}
 
 /* Views */
 .view{display:none}
@@ -128,78 +142,53 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 @keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .view.active{animation:none} }
 
-/* Landing */
-.hero{
+/* Compact First-View Hero */
+.mini-hero{
+  margin:4px 2px 10px;
+}
+.mini-hero h1{
+  font-size:21px; line-height:1.3; font-weight:900; margin:0;
+  letter-spacing:.01em;
+}
+.mini-hero h1 .hl{color:var(--teal)}
+.mini-hero p{
+  font-size:12.5px; color:var(--ink2); margin:4px 0 0; font-weight:600; line-height:1.55;
+}
+
+/* Below-the-fold collapsible guide */
+.guide-details{
+  margin-top:16px;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:28px 22px 24px;
-  margin-top:14px;
+  border-radius:16px;
+  padding:13px 16px;
 }
-.hero-badge{
-  display:inline-flex; flex-wrap:wrap; align-items:center; gap:7px;
-  background:var(--accent-soft); color:var(--accent-text);
-  font-size:12px; font-weight:800; letter-spacing:.05em;
-  padding:5px 12px; border-radius:999px;
+.guide-details summary{
+  font-size:13px; font-weight:800; color:var(--ink2); cursor:pointer;
+  list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;
 }
-.hero-badge::before{
-  content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;
+.guide-details summary::-webkit-details-marker{display:none}
+.guide-details summary::after{
+  content:"＋"; font-size:15px; color:var(--teal); font-weight:900; flex:none;
 }
-.hero h1{
-  font-size:28px; line-height:1.3; font-weight:900; letter-spacing:.01em;
-  margin:16px 0 6px;
+.guide-details[open] summary::after{content:"－"}
+.guide-body{margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.guide-steps{
+  margin:12px 0 0; padding:0; list-style:none; display:grid; gap:9px;
 }
-.hero h1 .hl{color:var(--teal)}
-.hero-lead{font-size:16px; font-weight:700; line-height:1.6; margin:10px 0 4px}
-.hero-desc{font-size:14px; color:var(--ink2); margin:6px 0 0}
-.hero-points{
-  list-style:none; margin:20px 0 0; padding:16px 16px 14px;
-  background:var(--surface2); border-radius:14px;
-  display:grid; gap:9px;
-}
-.hero-points li{display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:600}
-.check{
-  width:22px;height:22px;border-radius:50%; background:var(--btn-primary-bg); color:#fff;
-  display:grid; place-items:center; font-size:13px; flex:none; margin-top:1px; font-weight:900;
-}
-.btn-primary{
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  width:100%; border:none; border-radius:14px;
-  background:var(--btn-primary-bg); color:#fff;
-  font-size:17px; font-weight:800; letter-spacing:.03em;
-  padding:16px 20px; margin-top:22px;
-  box-shadow:0 8px 20px rgba(5,150,105,.28);
-  transition:transform .12s ease, background .15s ease;
-}
-.btn-primary:active{transform:scale(.985)}
-@media (hover: hover){
-  .btn-primary:hover{background:var(--btn-primary-hover)}
-}
-.hero-note{font-size:11.5px; color:var(--muted); line-height:1.75; margin:16px 2px 0}
-
-.how{
-  margin-top:18px; background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--radius); padding:20px 22px;
-}
-.how h2{font-size:15px; margin:0 0 12px; font-weight:800}
-.how ol{margin:0; padding:0; list-style:none; display:grid; gap:12px}
-.how li{display:flex; gap:12px; font-size:14px; color:var(--ink2)}
-.how li b{color:var(--ink)}
+.guide-steps li{display:flex; gap:10px; font-size:13px; color:var(--ink2); line-height:1.55}
+.guide-steps li b{color:var(--ink)}
 .step-num{
-  width:26px;height:26px;border-radius:50%; border:2px solid var(--teal); color:var(--teal-text);
-  display:grid; place-items:center; font-size:13px; font-weight:800; flex:none; margin-top:1px;
+  width:22px;height:22px;border-radius:50%; border:2px solid var(--teal); color:var(--teal-text);
+  display:grid; place-items:center; font-size:11.5px; font-weight:800; flex:none; margin-top:1px;
 }
-
-.types-preview{margin-top:18px}
-.types-preview h2{font-size:13px; letter-spacing:.08em; color:var(--muted); margin:0 2px 10px; font-weight:700}
 .code-legend{
-  background:var(--surface); border:1px solid var(--line); border-radius:14px;
-  padding:12px 14px; margin-bottom:10px; display:grid; gap:6px;
-  font-size:12.5px; color:var(--ink2); line-height:1.5;
+  background:var(--surface2); border:1px solid var(--line); border-radius:12px;
+  padding:11px 12px; margin-bottom:10px; display:grid; gap:6px;
+  font-size:12px; color:var(--ink2); line-height:1.5;
 }
 .code-legend-title{
-  font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.05em; margin-bottom:1px;
+  font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.05em; margin-bottom:1px;
 }
 .code-legend-row{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
 .code-legend-axis{font-weight:700; color:var(--ink); white-space:nowrap}
@@ -207,58 +196,58 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 .code-pill{
   display:inline-flex; align-items:center; justify-content:center;
   min-width:20px; padding:1px 6px; border-radius:6px;
-  background:var(--surface2); color:var(--teal-text);
-  font-weight:900; font-size:12px; letter-spacing:.04em;
+  background:var(--surface); color:var(--teal-text);
+  font-weight:900; font-size:11.5px; letter-spacing:.04em;
 }
 .code-pill.amber{background:var(--accent-soft); color:var(--accent-text)}
 .code-legend-sep{color:var(--muted)}
-.types-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.types-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .type-chip{
-  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px 13px;
+  background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:11px 11px;
   display:flex; flex-direction:column;
 }
-.type-chip .code{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--teal)}
-.type-chip .tname{font-size:14.5px; font-weight:800; margin-top:2px; line-height:1.35}
-.type-chip .tsub{font-size:11.5px; color:var(--ink2); font-weight:600; margin-top:1px}
+.type-chip .code{font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--teal)}
+.type-chip .tname{font-size:13.5px; font-weight:800; margin-top:2px; line-height:1.35}
+.type-chip .tsub{font-size:11px; color:var(--ink2); font-weight:600; margin-top:1px}
 .type-chip .tdesc{
   display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px;
-  font-size:11px; color:var(--muted); margin-top:6px; line-height:1.4;
+  font-size:10.5px; color:var(--muted); margin-top:5px; line-height:1.4;
 }
 .type-chip .tdesc span{white-space:nowrap}
 .type-chip .timg{
-  font-size:12px; font-weight:600; color:var(--ink2); line-height:1.5;
-  margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);
+  font-size:11.5px; font-weight:600; color:var(--ink2); line-height:1.45;
+  margin-top:6px; padding-top:6px; border-top:1px dashed var(--line);
 }
 
-/* Quiz */
-.quiz-head{padding-top:16px}
-.progress-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700}
-.progress-meta .qcount{font-size:15px}
-.progress-meta .qcount span{color:var(--teal); font-size:21px; font-weight:900}
-.progress-track{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:8px}
+/* Quiz (first-view immediate start) */
+.quiz-head{padding-top:4px}
+.progress-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; font-weight:700}
+.progress-meta .qcount{font-size:14.5px}
+.progress-meta .qcount span{color:var(--teal); font-size:19px; font-weight:900}
+.progress-track{height:7px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:6px}
 .progress-fill{height:100%; background:var(--teal); border-radius:999px; transition:width .3s ease; width:0%}
 @media (prefers-reduced-motion: reduce){ .progress-fill{transition:none} }
 .axis-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-size:11.5px; font-weight:800; letter-spacing:.05em;
-  color:var(--teal-text); background:var(--surface2); padding:4px 11px; border-radius:999px;
+  font-size:11px; font-weight:800; letter-spacing:.05em;
+  color:var(--teal-text); background:var(--surface2); padding:3px 10px; border-radius:999px;
 }
 .axis-tag.axis-2{
   color:var(--accent-text); background:var(--accent-soft);
 }
 .quiz-card{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  box-shadow:var(--shadow); padding:22px 18px 18px; margin-top:12px;
+  box-shadow:var(--shadow); padding:18px 16px 16px; margin-top:10px;
 }
-.quiz-q{font-size:18px; font-weight:800; line-height:1.55; margin:12px 0 18px}
-.options{display:grid; gap:10px}
+.quiz-q{font-size:17.5px; font-weight:800; line-height:1.5; margin:10px 0 14px}
+.options{display:grid; gap:9px}
 .option-btn{
   width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface);
-  color:var(--ink); border-radius:14px; padding:14px 15px;
-  font-size:14.5px; font-weight:600; line-height:1.55;
-  display:flex; gap:12px; align-items:flex-start;
+  color:var(--ink); border-radius:14px; padding:12px 14px;
+  font-size:14.5px; font-weight:600; line-height:1.5;
+  display:flex; gap:11px; align-items:flex-start;
   transition:border-color .12s ease, background .12s ease, transform .08s ease;
-  min-height:56px;
+  min-height:52px;
 }
 @media (hover: hover){
   .option-btn:hover{border-color:var(--teal-mid); background:var(--surface2)}
@@ -691,15 +680,14 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   .compat-grid{grid-template-columns:1fr}
 }
 @media (max-width:380px){
-  .hero{padding:24px 18px 20px}
-  .hero h1{font-size:24px}
-  .quiz-card{padding:20px 15px 16px}
+  .mini-hero h1{font-size:19px}
+  .quiz-card{padding:16px 14px 14px}
   .quiz-q{font-size:16.5px}
-  .option-btn{font-size:14px; padding:13px 13px}
+  .option-btn{font-size:14px; padding:11px 12px}
   .result-name{font-size:24px}
   .result-card, .cta-card{padding:20px 16px}
-  .type-chip{padding:11px 11px}
-  .type-chip .tname{font-size:13.5px}
+  .type-chip{padding:10px 10px}
+  .type-chip .tname{font-size:13px}
   .share-btns{grid-template-columns:1fr}
 }
 @media (max-width:340px){
@@ -710,91 +698,27 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 <body>
 <div class="wrap">
 
-  <div class="brand" aria-label="歯科AIラボ">
-    <div class="brand-mark"><img src="logo.jpg" alt="歯科AIラボ ロゴ" width="46" height="46" decoding="async" /></div>
-    <div>
-      <div class="brand-name">歯科AIラボ</div>
-      <div class="brand-sub">DENTAL AI LAB — ZERO-ADMIN DR.</div>
-    </div>
-  </div>
-
-  <!-- ============ LANDING ============ -->
-  <section id="view-landing" class="view active">
-    <div class="hero">
-      <span class="hero-badge">完全無料 ・ 所要約1分</span>
-      <h1>歯科医院AI自動化<br><span class="hl">タイプ診断</span></h1>
-      <p class="hero-lead">あなたの歯科医院は、AIで「どこから」自動化すべきか。</p>
-      <p class="hero-desc">12の質問に答えるだけで、院長のタイプ・現場あるある・相性・最初の一手までその場で公開します。</p>
-      <ul class="hero-points">
-        <li><span class="check">✓</span><span>完全無料・所要約1分（12問選ぶだけ）</span></li>
-        <li><span class="check">✓</span><span>結果・現場あるある・最初の一手までその場で全公開</span></li>
-        <li><span class="check">✓</span><span>診断に個人情報の入力は不要（登録なしで結果が見られます）</span></li>
-      </ul>
-      <button class="btn-primary" id="btn-start" type="button">診断をはじめる <span aria-hidden="true">→</span></button>
-      <p class="hero-note">※ この診断は医院の業務自動化・仕組み化の適性傾向を診断するものです。医療行為に関する診断ではありません。</p>
-    </div>
-
-    <div class="how">
-      <h2>診断の進み方</h2>
-      <ol>
-        <li><span class="step-num">1</span><span><b>12の質問</b>に、直感で近いものをタップして答えます</span></li>
-        <li><span class="step-num">2</span><span><b>登録なしで結果全公開</b>：2つの軸（<b>主導権</b> × <b>目的</b>）から、タイプ・現場あるある・相性・最初の一手までその場で見られます</span></li>
-        <li><span class="step-num">3</span><span><b>希望者のみ（任意）</b>：診断後に、明日から使える<b>タイプ専用プロンプト（公式LINE無料配布）</b>や<b>実践ロードマップ（note）</b>も受け取れます</span></li>
-      </ol>
-    </div>
-
-    <div class="types-preview">
-      <h2>4つのタイプと診断コードの見方</h2>
-      <div class="code-legend">
-        <div class="code-legend-title">診断コード（英字2文字）は2つの軸の頭文字です</div>
-        <div class="code-legend-row">
-          <span class="code-legend-axis">1文字目（主導権）：</span>
-          <span class="code-legend-item"><span class="code-pill">D</span><span>院長主導 <small>(Doctor)</small></span></span>
-          <span class="code-legend-sep">／</span>
-          <span class="code-legend-item"><span class="code-pill">T</span><span>チーム主導 <small>(Team)</small></span></span>
-        </div>
-        <div class="code-legend-row">
-          <span class="code-legend-axis">2文字目（目的）：</span>
-          <span class="code-legend-item"><span class="code-pill amber">E</span><span>効率化 <small>(Efficiency)</small></span></span>
-          <span class="code-legend-sep">／</span>
-          <span class="code-legend-item"><span class="code-pill amber">G</span><span>拡大 <small>(Growth)</small></span></span>
-        </div>
-      </div>
-      <div class="types-grid">
-        <div class="type-chip">
-          <div class="code">TYPE DE</div>
-          <div class="tname">アーキテクト</div>
-          <div class="tsub">（仕組み設計士）</div>
-          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>E:効率化</span></div>
-          <div class="timg">まず院長の事務・説明作業を時短したい</div>
-        </div>
-        <div class="type-chip">
-          <div class="code">TYPE DG</div>
-          <div class="tname">フロントマン</div>
-          <div class="tsub">（専門性拡張）</div>
-          <div class="tdesc"><span>D:院長主導</span><span>×</span><span>G:拡大</span></div>
-          <div class="timg">院長の専門性を発信・集患へ広げたい</div>
-        </div>
-        <div class="type-chip">
-          <div class="code">TYPE TE</div>
-          <div class="tname">オーガナイザー</div>
-          <div class="tsub">（現場最適化）</div>
-          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>E:効率化</span></div>
-          <div class="timg">現場のマニュアル化・残業削減を進めたい</div>
-        </div>
-        <div class="type-chip">
-          <div class="code">TYPE TG</div>
-          <div class="tname">コミュニケーター</div>
-          <div class="tsub">（接点最大化）</div>
-          <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>G:拡大</span></div>
-          <div class="timg">丁寧なフォローで医院のファンを増やしたい</div>
-        </div>
+  <header class="top-bar" aria-label="歯科AIラボ">
+    <div class="brand">
+      <div class="brand-mark"><img src="logo.jpg" alt="歯科AIラボ ロゴ" width="36" height="36" decoding="async" /></div>
+      <div>
+        <div class="brand-name">歯科AIラボ</div>
+        <div class="brand-sub">DENTAL AI LAB — ZERO-ADMIN DR.</div>
       </div>
     </div>
-  </section>
+    <div class="top-pills">
+      <span class="top-pill">無料・約1分</span>
+      <span class="top-pill teal">登録不要</span>
+    </div>
+  </header>
 
-  <!-- ============ QUIZ ============ -->
-  <section id="view-quiz" class="view" aria-live="polite">
+  <!-- ============ QUIZ (FIRST VIEW IMMEDIATE START) ============ -->
+  <section id="view-quiz" class="view active" aria-live="polite">
+    <div class="mini-hero" id="mini-hero">
+      <h1>歯科医院AI自動化<span class="hl">タイプ診断</span></h1>
+      <p>あなたの歯科医院は、AIで「どこから」自動化すべきか。12問で結果・あるある・最初の一手まで全公開します。</p>
+    </div>
+
     <div class="quiz-head">
       <div class="progress-meta">
         <div class="qcount">Q<span id="q-current">1</span> <span style="font-size:13px;color:var(--muted);font-weight:700">/ 12</span></div>
@@ -808,9 +732,65 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       <div class="options" id="options"></div>
       <div class="quiz-footer">
         <button class="btn-back hidden" id="btn-back" type="button">← 前の質問</button>
-        <p class="quiz-hint">タップで次へ進みます</p>
+        <p class="quiz-hint" id="quiz-hint">タップで即スタート・次へ進みます</p>
       </div>
     </div>
+
+    <details class="guide-details" id="guide-details">
+      <summary>4つのタイプ・診断コードの見方・進み方を見る</summary>
+      <div class="guide-body">
+        <div class="code-legend">
+          <div class="code-legend-title">診断コード（英字2文字）は2つの軸の頭文字です</div>
+          <div class="code-legend-row">
+            <span class="code-legend-axis">1文字目（主導権）：</span>
+            <span class="code-legend-item"><span class="code-pill">D</span><span>院長主導 <small>(Doctor)</small></span></span>
+            <span class="code-legend-sep">／</span>
+            <span class="code-legend-item"><span class="code-pill">T</span><span>チーム主導 <small>(Team)</small></span></span>
+          </div>
+          <div class="code-legend-row">
+            <span class="code-legend-axis">2文字目（目的）：</span>
+            <span class="code-legend-item"><span class="code-pill amber">E</span><span>効率化 <small>(Efficiency)</small></span></span>
+            <span class="code-legend-sep">／</span>
+            <span class="code-legend-item"><span class="code-pill amber">G</span><span>拡大 <small>(Growth)</small></span></span>
+          </div>
+        </div>
+        <div class="types-grid">
+          <div class="type-chip">
+            <div class="code">TYPE DE</div>
+            <div class="tname">アーキテクト</div>
+            <div class="tsub">（仕組み設計士）</div>
+            <div class="tdesc"><span>D:院長主導</span><span>×</span><span>E:効率化</span></div>
+            <div class="timg">まず院長の事務・説明作業を時短したい</div>
+          </div>
+          <div class="type-chip">
+            <div class="code">TYPE DG</div>
+            <div class="tname">フロントマン</div>
+            <div class="tsub">（専門性拡張）</div>
+            <div class="tdesc"><span>D:院長主導</span><span>×</span><span>G:拡大</span></div>
+            <div class="timg">院長の専門性を発信・集患へ広げたい</div>
+          </div>
+          <div class="type-chip">
+            <div class="code">TYPE TE</div>
+            <div class="tname">オーガナイザー</div>
+            <div class="tsub">（現場最適化）</div>
+            <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>E:効率化</span></div>
+            <div class="timg">現場のマニュアル化・残業削減を進めたい</div>
+          </div>
+          <div class="type-chip">
+            <div class="code">TYPE TG</div>
+            <div class="tname">コミュニケーター</div>
+            <div class="tsub">（接点最大化）</div>
+            <div class="tdesc"><span>T:チーム主導</span><span>×</span><span>G:拡大</span></div>
+            <div class="timg">丁寧なフォローで医院のファンを増やしたい</div>
+          </div>
+        </div>
+        <ol class="guide-steps">
+          <li><span class="step-num">1</span><span><b>12の質問</b>に、直感で近いものをタップして答えます（個人情報の入力なし）</span></li>
+          <li><span class="step-num">2</span><span><b>登録なしで結果全公開</b>：2つの軸（<b>主導権</b> × <b>目的</b>）から、タイプ・現場あるある・相性・最初の一手までその場で見られます</span></li>
+          <li><span class="step-num">3</span><span><b>希望者のみ（任意）</b>：診断後に、<b>タイプ専用プロンプト（公式LINE無料配布）</b>や<b>実践ロードマップ（note）</b>も受け取れます</span></li>
+        </ol>
+      </div>
+    </details>
   </section>
 
   <!-- ============ ANALYZING ============ -->
@@ -1323,17 +1303,19 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     answers: [],
     shuffled: [],
     locked: false,
+    started: false,
     resultCode: ""
   };
 
   var views = {
-    landing: document.getElementById("view-landing"),
     quiz: document.getElementById("view-quiz"),
     analyzing: document.getElementById("view-analyzing"),
     result: document.getElementById("view-result")
   };
+  var elMiniHero = document.getElementById("mini-hero");
+  var elQuizHint = document.getElementById("quiz-hint");
+  var elGuideDetails = document.getElementById("guide-details");
   function show(name){
-    views.landing.classList.toggle("active", name==="landing");
     views.quiz.classList.toggle("active", name==="quiz");
     views.analyzing.classList.toggle("active", name==="analyzing");
     views.result.classList.toggle("active", name==="result");
@@ -1374,6 +1356,7 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     state.answers = new Array(QUESTIONS.length);
     state.shuffled = QUESTIONS.map(function(q){ return shuffleOptions(q.options.slice()); });
     state.locked = false;
+    state.started = false;
     state.resultCode = "";
   }
 
@@ -1391,6 +1374,8 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
   function renderQuestion(){
     var q = QUESTIONS[state.idx];
     var prevAns = state.answers[state.idx];
+    if (elMiniHero) elMiniHero.style.display = state.idx === 0 ? "block" : "none";
+    if (elQuizHint) elQuizHint.textContent = state.idx === 0 ? "タップで即スタート・次へ進みます" : "タップで次へ進みます";
     elQCurrent.textContent = String(state.idx + 1);
     var remain = QUESTIONS.length - state.idx;
     elQRemain.textContent = "あと" + remain + "問";
@@ -1438,6 +1423,11 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     var prevSelected = elOptions.querySelector(".option-btn.selected");
     if (prevSelected) prevSelected.classList.remove("selected");
     btn.classList.add("selected");
+
+    if (!state.started) {
+      state.started = true;
+      trackEvent("start");
+    }
 
     state.answers[state.idx] = { score: score };
     elFill.style.width = ((state.idx + 1) / QUESTIONS.length * 100) + "%";
@@ -1799,13 +1789,6 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
     });
   }
 
-  document.getElementById("btn-start").addEventListener("click", function(){
-    resetQuizState();
-    trackEvent("start");
-    show("quiz");
-    renderQuestion();
-  });
-
   elBtnBack.addEventListener("click", function(){
     if (state.locked || state.idx <= 0) return;
     state.idx -= 1;
@@ -1815,7 +1798,9 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
 
   document.getElementById("btn-restart").addEventListener("click", function(){
     resetQuizState();
-    show("landing");
+    if (elGuideDetails) elGuideDetails.open = false;
+    renderQuestion();
+    show("quiz");
   });
 
   var toast = document.getElementById("toast");
@@ -1903,6 +1888,10 @@ a{color:var(--teal-text); -webkit-tap-highlight-color:transparent;}
       }
     );
   });
+
+  // 初期表示：ファーストビューでQ1を即表示
+  resetQuizState();
+  renderQuestion();
 })();
 </script>
 </body>
